@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ポップン設置店データ",
+  "type": "object",
+  "required": ["shops"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "shops": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/shop" }
+    }
+  },
+  "$defs": {
+    "shop": {
+      "type": "object",
+      "required": ["id", "name", "address", "prefecture", "status", "lastVerified"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "一意なID（例: tokyo-001）" },
+        "name": { "type": "string", "minLength": 1, "description": "店舗名" },
+        "address": { "type": "string", "minLength": 1, "description": "住所（マイマップがこれでピンを立てる）" },
+        "lat": { "type": ["number", "null"], "minimum": 20, "maximum": 46, "description": "緯度（任意）" },
+        "lng": { "type": ["number", "null"], "minimum": 122, "maximum": 154, "description": "経度（任意）" },
+        "prefecture": { "type": "string", "description": "都道府県" },
+        "cabinets": { "type": "integer", "minimum": 0, "description": "台数" },
+        "cabinetType": { "type": "string", "enum": ["新筐体", "旧筐体", "混在", "不明"], "description": "筐体" },
+        "price": { "type": "string", "description": "料金（例: 100円/2曲）" },
+        "paseli": { "type": "boolean", "description": "PASELI対応" },
+        "status": { "type": "string", "enum": ["active", "closed", "removed", "unconfirmed"], "description": "active以外はCSVに出力しない" },
+        "lastVerified": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "最終確認日 YYYY-MM-DD" },
+        "note": { "type": "string", "description": "備考" }
+      }
+    }
+  }
+}

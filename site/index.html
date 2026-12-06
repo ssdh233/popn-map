@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ポップン設置店マップ</title>
+  <meta name="description" content="ポップンミュージックが遊べるゲームセンターの地図">
+  <meta name="theme-color" content="#ff4f9a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="vendor/markercluster.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <h1 id="title">ポップン設置店マップ</h1>
+      <span id="count" class="count"></span>
+    </div>
+    <div class="topbar-row">
+      <input id="search" type="search" placeholder="店舗名・住所で検索" autocomplete="off">
+    </div>
+    <div class="chips" role="group" aria-label="絞り込み">
+      <button class="chip" data-filter="新筐体" aria-pressed="false"><i class="dot new"></i>新筐体</button>
+      <button class="chip" data-filter="旧筐体" aria-pressed="false"><i class="dot old"></i>旧筐体</button>
+      <button class="chip" data-filter="paseli" aria-pressed="false">PASELI</button>
+    </div>
+  </header>
+
+  <main id="map" aria-label="地図"></main>
+
+  <div class="fabs">
+    <button id="locate" class="fab" title="現在地" aria-label="現在地を表示">
+      <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <button id="toggle-list" class="fab" title="一覧" aria-label="一覧を表示" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <aside id="panel" class="panel" hidden>
+    <div class="panel-head">
+      <strong id="list-heading">店舗一覧</strong>
+      <button id="close-list" class="icon-btn" aria-label="閉じる">×</button>
+    </div>
+    <ul id="list" class="list"></ul>
+    <footer class="panel-foot">
+      <a id="mymaps-link" class="link-btn" target="_blank" rel="noopener" hidden>Google マップのアプリで見る</a>
+      <a id="report-link" class="link-btn ghost" target="_blank" rel="noopener" hidden>情報を提供する</a>
+      <p id="updated" class="updated"></p>
+    </footer>
+  </aside>
+
+  <script src="config.js"></script>
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/markercluster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

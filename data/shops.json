@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/shops.schema.json",
+  "shops": [
+    {
+      "id": "tokyo-001",
+      "name": "サンプルゲームセンター 新宿店",
+      "address": "東京都新宿区西新宿2丁目8-1",
+      "lat": 35.689629,
+      "lng": 139.691772,
+      "prefecture": "東京都",
+      "cabinets": 2,
+      "cabinetType": "新筐体",
+      "price": "100円/2曲",
+      "paseli": true,
+      "status": "active",
+      "lastVerified": "2026-12-01",
+      "note": "2台とも新筐体"
+    },
+    {
+      "id": "osaka-001",
+      "name": "サンプルアミューズメント 梅田店",
+      "address": "大阪府大阪市北区梅田3丁目1-1",
+      "lat": 34.701881,
+      "lng": 135.496338,
+      "prefecture": "大阪府",
+      "cabinets": 1,
+      "cabinetType": "旧筐体",
+      "price": "100円/3曲",
+      "paseli": false,
+      "status": "active",
+      "lastVerified": "2026-11-20",
+      "note": ""
+    },
+    {
+      "id": "aichi-001",
+      "name": "サンプルゲーム 栄店",
+      "address": "愛知県名古屋市中区栄3丁目1-1",
+      "lat": null,
+      "lng": null,
+      "prefecture": "愛知県",
+      "cabinets": 1,
+      "cabinetType": "新筐体",
+      "price": "100円/2曲",
+      "paseli": true,
+      "status": "closed",
+      "lastVerified": "2026-10-05",
+      "note": "閉店済み（出力されない例）"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ポップン設置店マップ",
+  "short_name": "ポップンマップ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff4f9a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

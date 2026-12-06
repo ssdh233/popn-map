@@ -4,12 +4,13 @@
 // ソース:
 //   eagate-pmpm   … e-amusement 設置店舗検索（KONAMI 公式。今の設置状況。座標・営業時間あり）
 //   popn29-tenpo  … pop'n music 公式サイトの設置店舗情報（近日設置予定を含む。店名と住所のみ）
-//   popdoko       … ぽぷどこ（有志の投稿サイト。旧筐体も含む。台ごとのバージョン・料金・筐体あり）
+//   sheet-pikapo  … 有志の入荷情報スプレッドシート（入荷予定を含む。店名のみ）
 //
 // 動作:
 //   - 同じ店舗かどうかは「取得元の店舗ID」→「住所」→「店名」の順で判定する
 //   - 1つの店舗が複数のソースに載っていれば、shop.sources にすべて記録する
-//   - 店名・住所・座標は e-amusement を優先。ぽぷどこはピカピカ筐体があるかの判定にだけ使う（台数・料金は取らない）
+//   - 店名・住所・座標などは e-amusement の情報を使う
+//   - SOURCES にないソースの記録は、データから自動で消す
 //   - 筐体（cabinetType）は全ソースの情報から自動で決める
 //   - 手で入力した項目（cabinets・price・note など）は上書きしない
 //   - 取得した都道府県で、あるソースから消えた店舗はそのソースの記録を外す。
@@ -35,14 +36,6 @@ const SOURCES = {
     notes:
       "pop'n music 公式サイトの店舗ページ。2025/12/23 のお知らせで「近々遊べるようになるお店」のリストとして公開された。今後の予定店舗も含まれるため、ここにしか載っていない店舗は取り込まず、他のソースで設置が確認できた店舗の出典としてだけ使う。店名と住所のみ（全角表記）。",
   },
-  popdoko: {
-    name: "ぽぷどこ（ポップン設置店舗情報）",
-    shortName: "ぽぷどこ",
-    url: "http://popdoko.net/",
-    favicon: "http://popdoko.net/img/pop-r.gif",
-    notes:
-      "有志がユーザー投稿で運営しているポップン設置店舗サイト（試験運用中）。旧筐体・液晶筐体の店舗も載っているが、筐体が「ピカピカ」の台がある店舗だけを取り込む。台数・料金・アクセスは取らず、営業時間は公式に情報がないときだけ補う。投稿情報なので古い場合がある。",
-  },
   "sheet-pikapo": {
     name: "ピカピカポップ君モデル 入荷情報まとめ（Google スプレッドシート）",
     shortName: "入荷情報スプレッドシート",
@@ -59,12 +52,10 @@ const SOURCE_ORDER = Object.keys(SOURCES);
 const CONFIRM_ONLY = new Set(["popn29-tenpo", "sheet-pikapo"]);
 
 const FACILITY_BASE = "https://p.eagate.573.jp/game/facility/search/p/";
-const POPDOKO_BASE = "http://popdoko.net/";
 const UA = { "User-Agent": "popn-map-fetcher" };
 
 // このマップはピカピカポップ君モデル（ハイチア）の設置店だけを扱う
 const PIKAPO = "ピカピカポップ君モデル";
-const POPDOKO_PIKAPO = "ピカピカ"; // ぽぷどこでの筐体表記
 
 const PREFS = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
@@ -109,8 +100,6 @@ const decode = (s) =>
     if (map[e.toLowerCase()]) return map[e.toLowerCase()];
     return String.fromCodePoint(e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10));
   });
-const stripTags = (s) =>
-  decode(s.replace(/\r/g, "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "")).replace(/\n{2,}/g, "\n").trim();
 
 // ==== e-amusement 設置店舗検索 ====
 function parseFacilityList(html) {
@@ -178,72 +167,6 @@ async function fetchTenpo(pref) {
       return true;
     })
     .map((t) => ({ ...t, ref: normalizeAddress(t.address), url: SOURCES["popn29-tenpo"].url, types: [PIKAPO] }));
-}
-
-// ==== ぽぷどこ ====
-function parsePopdokoSpot(html, id) {
-  const field = (label) => {
-    const m = new RegExp(`<font[^>]*>${label}</font>[\\s\\S]*?<td width="450">([\\s\\S]*?)</td>`).exec(html);
-    return m ? stripTags(m[1]) : "";
-  };
-  const title = /<td class="b-title"[^>]*>([\s\S]*?)<\/td>/.exec(html)?.[1] ?? "";
-  const name = normalizeText(stripTags(title.replace(/<a[\s\S]*?<\/a>/g, "")));
-  const homepage = /<a href="([^"]+)"[^>]*>\[HP\]<\/a>/.exec(title)?.[1];
-
-  const allMachines = [...html.matchAll(/<tr>\s*((?:<td class="mcn_info">[\s\S]*?<\/td>\s*){6})<\/tr>/g)].map((row) => {
-    const cells = [...row[1].matchAll(/<td class="mcn_info">([\s\S]*?)<\/td>/g)].map((c) => c[1]);
-    const text = cells.map((c) => normalizeText(stripTags(c)));
-    return {
-      version: text[1],
-      cabinet: text[4],
-      paseli: cells[5].includes("paseli"),
-    };
-  });
-  const machines = allMachines.filter((m) => m.cabinet === POPDOKO_PIKAPO);
-
-  const updated = /最終更新\s*：\s*(\d{4})\/(\d{2})\/(\d{2})/.exec(html);
-  return {
-    ref: String(id),
-    url: `${POPDOKO_BASE}spot.php?id=${id}`,
-    name,
-    homepage,
-    address: normalizeText(field("住所")),
-    hours: normalizeText(field("営業時間")),
-    machines,
-    updatedAt: updated ? `${updated[1]}-${updated[2]}-${updated[3]}` : undefined,
-    types: machines.length ? [PIKAPO] : [],
-  };
-}
-
-async function fetchPopdoko(pref) {
-  const res = await fetch(`${POPDOKO_BASE}pref_spot.php?id=${prefIndex(pref)}`, { headers: UA });
-  if (!res.ok) throw new Error(`ぽぷどこ ${pref}: HTTP ${res.status}`);
-  const html = await res.text();
-  // 一覧の Ver 欄にハイチアがある店舗だけ詳細を見る（ピカポはハイチア専用）
-  const ids = [];
-  for (const m of html.matchAll(/spot\.php\?id=(\d+)">[^<]*<\/a>[\s\S]*?<td class="pref-info">([^<]*)<\/td>/g)) {
-    if (m[2].includes("ハイチア") && !ids.includes(m[1])) ids.push(m[1]);
-  }
-  const results = [];
-  for (const id of ids) {
-    await sleep(1500); // 個人運営のサイトなので、ゆっくり取得する
-    const r = await fetch(`${POPDOKO_BASE}spot.php?id=${id}`, { headers: UA });
-    if (!r.ok) {
-      console.warn(`⚠️ ぽぷどこ spot ${id}: HTTP ${r.status}`);
-      continue;
-    }
-    const spot = parsePopdokoSpot(await r.text(), id);
-    if (!spot.machines.length) continue; // ハイチアでもピカピカ筐体でなければ対象外
-    if (!spot.address) {
-      console.warn(`⚠️ ぽぷどこ spot ${id}: 住所が読めませんでした`);
-      continue;
-    }
-    if (!spot.address.startsWith(pref)) spot.address = pref + spot.address;
-    results.push(spot);
-    process.stdout.write(".");
-  }
-  process.stdout.write("\n");
-  return results;
 }
 
 // ==== 入荷情報スプレッドシート（公開シートを CSV で読む）====
@@ -317,6 +240,10 @@ for (const s of data.shops) {
 }
 
 data.sources ??= {};
+// 使わなくなったソースの記録を消す
+for (const id of Object.keys(data.sources)) if (!SOURCES[id]) delete data.sources[id];
+for (const s of data.shops) if (s.sources) s.sources = s.sources.filter((x) => SOURCES[x.id]);
+
 for (const [id, meta] of Object.entries(SOURCES)) {
   const prev = data.sources[id] ?? {};
   data.sources[id] = {
@@ -368,7 +295,7 @@ function mergeSource(sourceId, records, pref) {
     }
     if (!shop) {
       shop = {
-        id: sourceId === "eagate-pmpm" ? `eag-${rec.ref.slice(0, 10)}` : `${sourceId === "popdoko" ? "pdk" : "tnp"}-${hash(rec.ref)}`,
+        id: sourceId === "eagate-pmpm" ? `eag-${rec.ref.slice(0, 10)}` : `${sourceId}-${hash(rec.ref)}`,
         name: rec.name,
         address: rec.address,
         lat: null,
@@ -398,12 +325,6 @@ function mergeSource(sourceId, records, pref) {
         ...(rec.holiday && { holiday: rec.holiday }),
         ...(rec.tel && { tel: rec.tel }),
       });
-    }
-    if (sourceId === "popdoko") {
-      if (rec.homepage) shop.homepage = rec.homepage;
-      // 公式の情報がないときだけ補う
-      if (!shop.hours && rec.hours) shop.hours = rec.hours;
-      if (shop.paseli == null && rec.machines.length) shop.paseli = rec.machines.some((m) => m.paseli);
     }
     shop.status = "active";
     shop.lastVerified = today;
@@ -442,11 +363,6 @@ for (const pref of prefs) {
   const b = mergeSource("popn29-tenpo", tenpo, pref);
   console.log(`   公式店舗ページ: ${tenpo.length}件  一致 ${b.matched} / 掲載なし ${b.dropped}`);
   if (b.unmatched.length) console.log(`   （設置予定の可能性があるため追加しなかった: ${b.unmatched.join("、")}）`);
-
-  process.stdout.write("   ぽぷどこ:       取得中");
-  const popdoko = await fetchPopdoko(pref);
-  const c = mergeSource("popdoko", popdoko, pref);
-  console.log(`   ぽぷどこ:       ${popdoko.length}件  追加 ${c.added} / 一致 ${c.matched} / 掲載なし ${c.dropped}`);
 
   const sheet = await fetchSheet(pref);
   if (sheet) {

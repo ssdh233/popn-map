@@ -231,30 +231,6 @@
             }
           }
         },
-        "machines": {
-          "type": "array",
-          "description": "台ごとの情報（ぽぷどこから。ピカピカ筐体のみ）",
-          "items": {
-            "type": "object",
-            "properties": {
-              "version": {
-                "type": "string"
-              },
-              "price": {
-                "type": "string"
-              },
-              "songs": {
-                "type": "string"
-              },
-              "cabinet": {
-                "type": "string"
-              },
-              "paseli": {
-                "type": "boolean"
-              }
-            }
-          }
-        },
         "homepage": {
           "type": "string",
           "description": "店舗のホームページ"

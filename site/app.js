@@ -58,21 +58,12 @@
     return `<p class="shop-sources">${links}</p>`;
   }
 
-  // 台数・料金（手入力があればそれを、なければぽぷどこの台情報から）
-  function machineSummary(s) {
-    const m = s.machines ?? [];
-    const count = s.cabinets ?? (m.length || null);
-    const prices = [...new Set(m.map((x) => [x.price, x.songs].filter(Boolean).join("/")).filter(Boolean))];
-    return { count, price: s.price || prices.join("・") || null };
-  }
-
   function popupHtml(s) {
     const cls = typeClass(s.cabinetType);
-    const { count, price } = machineSummary(s);
     const tags = [
       s.cabinetType && `<span class="tag ${cls}">${esc(TYPE_LABEL[s.cabinetType] || s.cabinetType)}</span>`,
-      count != null && `<span class="tag">${esc(count)}台</span>`,
-      price && `<span class="tag">${esc(price)}</span>`,
+      s.cabinets != null && `<span class="tag">${esc(s.cabinets)}台</span>`,
+      s.price && `<span class="tag">${esc(s.price)}</span>`,
       s.paseli === true && `<span class="tag">PASELI ○</span>`,
       s.paseli === false && `<span class="tag">PASELI ×</span>`,
     ].filter(Boolean).join("");

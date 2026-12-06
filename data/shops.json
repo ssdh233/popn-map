@@ -58,15 +58,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://silkhat.matahari-entertainment.co.jp/shop/honasugi/",
       "access": "小田急「本厚木駅」北口より徒歩1分 第二会田ビル"
     },
@@ -126,36 +117,6 @@
           "types": [
             "ピカピカポップ君モデル"
           ]
-        }
-      ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
         }
       ],
       "homepage": "http://www.g-sen.net/lb_shop.php/4547/",
@@ -248,15 +209,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://www.taito.co.jp/store/00001622",
       "access": "JR鴨宮駅より、徒歩約20分。"
     },
@@ -318,15 +270,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://www.taito.co.jp/store/00001640",
       "access": "小田原駅東口を出てすぐ"
     },
@@ -386,15 +329,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://www.taito.co.jp/store/00002212",
       "hours": "10:00~23:00(土日祝は9:00開店、金土祝前日は24:00まで営業)"
     },
@@ -452,22 +386,6 @@
           "types": [
             "ピカピカポップ君モデル"
           ]
-        }
-      ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
         }
       ],
       "homepage": "http://www.round1.co.jp/shop/tenpo/kanagawa-kawasaki.html",
@@ -530,29 +448,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": false
-        }
-      ],
       "homepage": "https://silkhat.matahari-entertainment.co.jp/shop/kawasaki-dice/",
       "access": "JR川崎駅アゼリア地下街と直結、京急川崎駅中央口徒歩1分"
     },
@@ -612,29 +507,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://www.taito.co.jp/gc/store/00002155",
       "hours": "9:00~24:00"
     },
@@ -674,15 +546,6 @@
             "ピカピカポップ君モデル"
           ],
           "updatedAt": "2026-11-03"
-        }
-      ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
         }
       ],
       "homepage": "https://immigrant.jp/shop/shop_mizonokuti"
@@ -741,22 +604,6 @@
           "types": [
             "ピカピカポップ君モデル"
           ]
-        }
-      ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
         }
       ],
       "homepage": "https://www.round1.co.jp/shop/tenpo/kanagawa-hiratsuka.html",
@@ -819,15 +666,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://silkhat.matahari-entertainment.co.jp/shop/isesaki/",
       "access": "JR関内駅北口より徒歩7分・京急線日ノ出町より徒歩6分・横浜市営地下鉄ブルーライン伊勢佐木長者町駅より徒歩4分"
     },
@@ -867,15 +705,6 @@
             "ピカピカポップ君モデル"
           ],
           "updatedAt": "2026-10-03"
-        }
-      ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
         }
       ],
       "homepage": "https://x.com/ARFMARS1",
@@ -939,15 +768,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://www.taito.co.jp/gc/store/00001108",
       "access": "JR戸塚駅西口・市営地下鉄戸塚駅より徒歩5分。"
     },
@@ -1009,15 +829,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://immigrant.jp/shop/shop_hiyoshi"
     },
     {
@@ -1074,29 +885,6 @@
           "types": [
             "ピカピカポップ君モデル"
           ]
-        }
-      ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
         }
       ],
       "homepage": "http://www.round1.co.jp/shop/tenpo/kanagawa-yokohamatunasima.html",
@@ -1158,15 +946,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://www.gigo.co.jp/shops/tsunashima",
       "hours": "10:00~23:30"
     },
@@ -1224,15 +1003,6 @@
           "types": [
             "ピカピカポップ君モデル"
           ]
-        }
-      ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
         }
       ],
       "homepage": "https://www.gigo.co.jp/shops/shinsugita",
@@ -1296,29 +1066,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://www.taito.co.jp/store/00001965",
       "access": "JR・相鉄線・東横線・みなとみらい線 横浜駅より徒歩3分"
     },
@@ -1376,50 +1123,6 @@
           "types": [
             "ピカピカポップ君モデル"
           ]
-        }
-      ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
         }
       ],
       "homepage": "https://www.round1.co.jp/shop/tenpo/kanagawa-yokohamaekinisiguti.html",
@@ -1483,15 +1186,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://www.gigo.co.jp/shops/yokohama-kohoku-inter",
       "access": "第三京浜港北IC右側交差点左折約500M"
     },
@@ -1551,15 +1245,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://www.gigo.co.jp/shops/center-minami",
       "hours": "10:00~22:00(金・土は23:00閉店)"
     },
@@ -1597,22 +1282,6 @@
             "ピカピカポップ君モデル"
           ],
           "updatedAt": "2026-10-03"
-        }
-      ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
         }
       ],
       "homepage": "https://www.round1.co.jp/shop/tenpo/kanagawa-yokosuka.html",
@@ -1676,22 +1345,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://www.taito.co.jp/store/00001748",
       "access": "JR相模線、相鉄線、小田急線、海老名駅より徒歩5分"
     },
@@ -1753,22 +1406,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        },
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://tempo.gendagigo.jp/am/m_sagamihara",
       "access": "JR横浜線相模原駅徒歩15分国道16号線近く"
     },
@@ -1826,15 +1463,6 @@
           "types": [
             "ピカピカポップ君モデル"
           ]
-        }
-      ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
         }
       ],
       "homepage": "https://www.gigo.co.jp/shops/sagamiohno",
@@ -1898,15 +1526,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://www.kyowa-corp.co.jp/am/shop/14-01",
       "access": "橋本駅から徒歩10分 八王子バイパスから津久井街道へ繋がる側道に入ってすぐ"
     },
@@ -1968,15 +1587,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://www.taito.co.jp/store/00002130"
     },
     {
@@ -2036,15 +1646,6 @@
           ]
         }
       ],
-      "machines": [
-        {
-          "version": "ハイチアーズ",
-          "price": "100円",
-          "songs": "3曲",
-          "cabinet": "ピカピカ",
-          "paseli": true
-        }
-      ],
       "homepage": "https://silkhat.matahari-entertainment.co.jp/shop/ofuna/",
       "access": "JR大船駅徒歩1分"
     }
@@ -2078,7 +1679,7 @@
       "shortName": "ぽぷどこ",
       "url": "http://popdoko.net/",
       "favicon": "http://popdoko.net/img/pop-r.gif",
-      "notes": "有志がユーザー投稿で運営しているポップン設置店舗サイト（試験運用中）。台ごとのバージョン・料金・曲数・筐体・PASELI、住所（建物名なし）、営業時間、行き方あり。旧筐体・液晶筐体の店舗も載っているが、筐体が「ピカピカ」の台がある店舗だけを取り込む。投稿情報なので古い場合がある。",
+      "notes": "有志がユーザー投稿で運営しているポップン設置店舗サイト（試験運用中）。旧筐体・液晶筐体の店舗も載っているが、筐体が「ピカピカ」の台がある店舗だけを取り込む。台数・料金・アクセスは取らず、営業時間は公式に情報がないときだけ補う。投稿情報なので古い場合がある。",
       "lastFetched": "2026-12-06",
       "fetchedPrefectures": [
         "神奈川県"

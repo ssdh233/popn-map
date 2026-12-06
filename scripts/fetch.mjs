@@ -9,7 +9,7 @@
 // 動作:
 //   - 同じ店舗かどうかは「取得元の店舗ID」→「住所」→「店名」の順で判定する
 //   - 1つの店舗が複数のソースに載っていれば、shop.sources にすべて記録する
-//   - 店名・住所・座標は e-amusement を優先。台の情報（machines）はぽぷどこから
+//   - 店名・住所・座標は e-amusement を優先。ぽぷどこはピカピカ筐体があるかの判定にだけ使う（台数・料金は取らない）
 //   - 筐体（cabinetType）は全ソースの情報から自動で決める
 //   - 手で入力した項目（cabinets・price・note など）は上書きしない
 //   - 取得した都道府県で、あるソースから消えた店舗はそのソースの記録を外す。
@@ -41,7 +41,7 @@ const SOURCES = {
     url: "http://popdoko.net/",
     favicon: "http://popdoko.net/img/pop-r.gif",
     notes:
-      "有志がユーザー投稿で運営しているポップン設置店舗サイト（試験運用中）。台ごとのバージョン・料金・曲数・筐体・PASELI、住所（建物名なし）、営業時間、行き方あり。旧筐体・液晶筐体の店舗も載っているが、筐体が「ピカピカ」の台がある店舗だけを取り込む。投稿情報なので古い場合がある。",
+      "有志がユーザー投稿で運営しているポップン設置店舗サイト（試験運用中）。旧筐体・液晶筐体の店舗も載っているが、筐体が「ピカピカ」の台がある店舗だけを取り込む。台数・料金・アクセスは取らず、営業時間は公式に情報がないときだけ補う。投稿情報なので古い場合がある。",
   },
   "sheet-pikapo": {
     name: "ピカピカポップ君モデル 入荷情報まとめ（Google スプレッドシート）",
@@ -195,8 +195,6 @@ function parsePopdokoSpot(html, id) {
     const text = cells.map((c) => normalizeText(stripTags(c)));
     return {
       version: text[1],
-      price: text[2].replace(/\s+/g, ""),
-      songs: text[3].replace(/\s+/g, ""),
       cabinet: text[4],
       paseli: cells[5].includes("paseli"),
     };
@@ -402,7 +400,6 @@ function mergeSource(sourceId, records, pref) {
       });
     }
     if (sourceId === "popdoko") {
-      shop.machines = rec.machines;
       if (rec.homepage) shop.homepage = rec.homepage;
       // 公式の情報がないときだけ補う
       if (!shop.hours && rec.hours) shop.hours = rec.hours;
@@ -418,7 +415,6 @@ function mergeSource(sourceId, records, pref) {
   for (const s of data.shops) {
     if (s.prefecture !== pref || touched.has(s) || !s.sources?.some((x) => x.id === sourceId)) continue;
     s.sources = s.sources.filter((x) => x.id !== sourceId);
-    if (sourceId === "popdoko") delete s.machines;
     stats.dropped++;
     // 設置が確認できるソースがなくなった店舗（予定のソースだけ残った場合も含む）
     if (s.status === "active" && s.sources.every((x) => CONFIRM_ONLY.has(x.id))) {

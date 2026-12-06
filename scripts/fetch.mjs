@@ -1,4 +1,5 @@
 // 複数のソースから店舗を取得して data/shops.json にマージする
+//   npm run fetch                    （全国）
 //   npm run fetch -- 神奈川県        （都道府県名 または JP-14 形式。複数指定可）
 //
 // ソース:
@@ -44,7 +45,17 @@ const SOURCES = {
     notes:
       "有志がまとめているピカピカポップ君モデルの入荷情報。地方ごとのタブに、入荷日（または「稼働中」）・店名・備考・情報ソース（店舗の公式 X など）が載っている。入荷予定の店舗も含まれ、住所もないため、店名で既存の店舗と照合して出典としてだけ使う（入荷日・備考などの予定情報は取り込まない）。",
     // 地方ごとのタブ（gid）と、そこに載っている都道府県
-    tabs: [{ gid: "1219015804", label: "南関東", prefectures: ["埼玉県", "千葉県", "東京都", "神奈川県"] }],
+    // 地方ごとのタブ（gid）。どの都道府県が載っているかは中身から自動で判定する。
+    // 「全国」（地方タブのまとめ）、「✦26秋増台情報」（予定）、「海外」は使わない
+    tabs: [
+      { gid: "1687217951", label: "北海道・東北" },
+      { gid: "151998223", label: "北関東" },
+      { gid: "1219015804", label: "南関東" },
+      { gid: "57996579", label: "東海・北陸" },
+      { gid: "1270958358", label: "近畿" },
+      { gid: "1419920407", label: "中国・四国" },
+      { gid: "1305944665", label: "九州・沖縄" },
+    ],
   },
 };
 const SOURCE_ORDER = Object.keys(SOURCES);
@@ -92,7 +103,28 @@ const coreAddress = (s) => {
   return m ? m[1] : normalizeAddress(s);
 };
 // 店名の比較用（空白・「店」・記号を除く）
-const normalizeName = (s) => s.normalize("NFKC").replace(/[\s　・･]/g, "").replace(/店$/, "").toLowerCase();
+const KANJI_DIGIT = { 一: "1", 二: "2", 三: "3", 四: "4", 五: "5", 六: "6", 七: "7", 八: "8", 九: "9" };
+const normalizeName = (s) =>
+  s.normalize("NFKC")
+    .replace(/[\s　・･()（）「」:：!！&＆\-ー〜~]/g, "")
+    .replace(/([一二三四五六七八九])号/g, (_, k) => KANJI_DIGIT[k] + "号")
+    .replace(/店$/, "")
+    .toLowerCase();
+
+// 店名のゆるい一致: 先頭の共通部分（系列名など）を除いた残りが、片方に含まれるか末尾3文字以上が同じ
+// 例: ラウンドワン栗橋 ≈ ラウンドワンさいたま栗橋、ゲームスタジオCUBE高円寺 ≈ ゲームスタジオキューブ高円寺
+function looseNameMatch(a, b) {
+  if (a.includes(b) || b.includes(a)) return Math.min(a.length, b.length) >= 4;
+  let p = 0;
+  while (p < a.length && p < b.length && a[p] === b[p]) p++;
+  if (p < 2) return false; // 系列名が違えば別の店
+  const ra = a.slice(p), rb = b.slice(p);
+  if (!ra || !rb) return false;
+  if (ra.includes(rb) || rb.includes(ra)) return true;
+  let q = 0;
+  while (q < ra.length && q < rb.length && ra[ra.length - 1 - q] === rb[rb.length - 1 - q]) q++;
+  return q >= 3;
+}
 
 const decode = (s) =>
   s.replace(/&(#x?[0-9a-f]+|amp|lt|gt|quot|apos|nbsp);/gi, (_, e) => {
@@ -190,42 +222,46 @@ function parseCsv(text) {
   return rows;
 }
 
-const sheetCache = new Map();
-async function fetchSheet(pref) {
+// 全タブを読み、都道府県ごとの店名リストにする
+let sheetByPref;
+async function loadSheet() {
   const meta = SOURCES["sheet-pikapo"];
-  const tab = meta.tabs.find((t) => t.prefectures.includes(pref));
-  if (!tab) return null; // この都道府県のタブはまだ設定していない
-  if (!sheetCache.has(tab.gid)) {
-    const id = /\/d\/([^/]+)/.exec(meta.url)[1];
+  const id = /\/d\/([^/]+)/.exec(meta.url)[1];
+  sheetByPref = new Map();
+  for (const tab of meta.tabs) {
     const res = await fetch(`https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${tab.gid}`, { headers: UA });
-    if (!res.ok) throw new Error(`スプレッドシート: HTTP ${res.status}`);
-    sheetCache.set(tab.gid, parseCsv(await res.text()));
+    if (!res.ok) throw new Error(`スプレッドシート（${tab.label}）: HTTP ${res.status}`);
+    // 列: [空, 入荷, 店舗名, 備考, 情報ソース, 情報URL]。都道府県名だけの行で区切られている。使うのは店名だけ
+    let current = null;
+    for (const cols of parseCsv(await res.text())) {
+      const [, a = "", b = ""] = cols.map((x) => x.trim());
+      if (PREFS.includes(a) && !b) {
+        current = a;
+        if (!sheetByPref.has(a)) sheetByPref.set(a, []);
+        continue;
+      }
+      if (!current || !b || a === "入荷") continue;
+      const name = normalizeText(b);
+      sheetByPref.get(current).push({
+        ref: normalizeName(name),
+        name,
+        url: `${meta.url}?gid=${tab.gid}#gid=${tab.gid}`,
+        types: [PIKAPO],
+      });
+    }
+    await sleep(1000);
   }
-  // 列: [空, 入荷, 店舗名, 備考, 情報ソース, 情報URL]。都道府県名だけの行で区切られている。使うのは店名だけ
-  const results = [];
-  let current = null;
-  for (const cols of sheetCache.get(tab.gid)) {
-    const [, a = "", b = ""] = cols.map((x) => x.trim());
-    if (PREFS.includes(a) && !b) { current = a; continue; }
-    if (current !== pref || !b || a === "入荷") continue;
-    const name = normalizeText(b);
-    results.push({
-      ref: normalizeName(name),
-      name,
-      url: `${meta.url}?gid=${tab.gid}#gid=${tab.gid}`,
-      types: [PIKAPO],
-    });
-  }
-  return results;
+}
+
+async function fetchSheet(pref) {
+  if (!sheetByPref) await loadSheet();
+  return sheetByPref.get(pref) ?? null;
 }
 
 // ==== マージ ====
 const args = process.argv.slice(2);
-if (!args.length) {
-  console.error("使い方: npm run fetch -- 神奈川県 [東京都 ...]");
-  process.exit(1);
-}
-const prefs = args.map(resolvePref);
+// 都道府県を指定しなければ全国
+const prefs = args.length ? args.map(resolvePref) : PREFS;
 
 const SRC = new URL("../data/shops.json", import.meta.url);
 const data = JSON.parse(readFileSync(SRC, "utf8"));
@@ -262,12 +298,20 @@ function findShop(sourceId, rec, pref) {
   // 店名は、今の店名に加えて各ソースでの表記（旧店名など）とも比べる
   const names = (s) => [s.name, ...(s.sources ?? []).map((x) => x.name)].filter(Boolean).map(normalizeName);
   const target = normalizeName(rec.name);
-  return (
+  const exact =
     (rec.address && inPref.find((s) => normalizeAddress(s.address) === normalizeAddress(rec.address))) ||
     (rec.address && inPref.find((s) => coreAddress(s.address) === coreAddress(rec.address))) ||
-    inPref.find((s) => names(s).includes(target))
-  );
+    inPref.find((s) => names(s).includes(target));
+  if (exact) return exact;
+  // 最後に店名のゆるい一致。候補が1つに絞れるときだけ採用する
+  const loose = inPref.filter((s) => names(s).some((n) => looseNameMatch(n, target)));
+  if (loose.length === 1) {
+    looseMatches.push(`${pref}: ${rec.name} → ${loose[0].name}`);
+    return loose[0];
+  }
+  return undefined;
 }
+const looseMatches = [];
 
 function attachSource(shop, sourceId, rec) {
   shop.sources = (shop.sources ?? []).filter((x) => x.id !== sourceId);
@@ -370,13 +414,16 @@ for (const pref of prefs) {
     console.log(`   スプレッドシート: ${sheet.length}件  一致 ${d.matched} / 掲載なし ${d.dropped}`);
     if (d.unmatched.length) console.warn(`   ⚠️ 一致する店舗がなく取り込まなかった: ${d.unmatched.join("、")}`);
   } else {
-    console.log(`   スプレッドシート: ${pref} のタブが未設定のためスキップ`);
+    console.log(`   スプレッドシート: ${pref} の掲載なし`);
   }
 
   data.shops.filter((s) => s.prefecture === pref).forEach(updateCabinetType);
   await sleep(1000);
 }
 
+if (looseMatches.length) {
+  console.log(`🔗 店名のゆるい一致で同じ店舗とみなした（${looseMatches.length}件）:\n   ${looseMatches.join("\n   ")}`);
+}
 writeFileSync(SRC, JSON.stringify(data, null, 2) + "\n");
 const multi = data.shops.filter((s) => (s.sources?.length ?? 0) > 1).length;
 console.log(`✅ data/shops.json を更新しました（全${data.shops.length}件 / 複数ソースに掲載 ${multi}件）`);

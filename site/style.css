@@ -165,3 +165,10 @@ h1 {
 .link-btn.ghost { background: #f1f2f6; color: var(--ink); }
 .link-btn[hidden] { display: none; }
 .updated { margin: 0; font-size: 11px; color: var(--sub); text-align: center; }
+.shop-sources {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin: -4px 0 10px;
+}
+.source-link { display: inline-flex; align-items: center; gap: 4px; color: var(--sub); text-decoration: none; }
+.source-link:hover { text-decoration: underline; }
+.source-link img { width: 16px; height: 16px; border-radius: 3px; object-fit: contain; }

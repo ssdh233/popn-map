@@ -3,7 +3,8 @@
   const $ = (id) => document.getElementById(id);
 
   // 筐体ごとの見た目
-  const TYPE_CLASS = { 新筐体: "new", 旧筐体: "old", 混在: "mix", 不明: "unknown" };
+  const TYPE_CLASS = { ピカピカポップ君モデル: "new", 旧筐体: "old", 混在: "mix", 不明: "unknown" };
+  const TYPE_LABEL = { ピカピカポップ君モデル: "ピカポ" };
   const typeClass = (t) => TYPE_CLASS[t] || "unknown";
 
   const esc = (v) =>
@@ -26,7 +27,12 @@
     attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
   }).addTo(map);
 
-  const cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 45 });
+  const cluster = L.markerClusterGroup({
+    showCoverageOnHover: false,
+    maxClusterRadius: 10, // まとめる範囲（px）。小さいほどまとまりにくい
+    disableClusteringAtZoom: 10, // 県が見えるくらいまで拡大したら全部ばらして表示
+    spiderfyOnMaxZoom: true,
+  });
   map.addLayer(cluster);
 
   // ---- 状態 ----
@@ -42,12 +48,31 @@
   const gmapsRoute = (s) =>
     `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`;
 
+  // 出典（複数あれば全部並べる）
+  function sourcesHtml(s) {
+    if (!s.sources?.length) return "";
+    const links = s.sources.map((src) => `
+      <a class="source-link" href="${esc(src.url)}" target="_blank" rel="noopener" title="${esc(src.name)}" aria-label="${esc(src.shortName)}">
+        ${src.favicon ? `<img src="${esc(src.favicon)}" alt="${esc(src.shortName)}" width="16" height="16">` : esc(src.shortName)}
+      </a>`).join("");
+    return `<p class="shop-sources">${links}</p>`;
+  }
+
+  // 台数・料金（手入力があればそれを、なければぽぷどこの台情報から）
+  function machineSummary(s) {
+    const m = s.machines ?? [];
+    const count = s.cabinets ?? (m.length || null);
+    const prices = [...new Set(m.map((x) => [x.price, x.songs].filter(Boolean).join("/")).filter(Boolean))];
+    return { count, price: s.price || prices.join("・") || null };
+  }
+
   function popupHtml(s) {
     const cls = typeClass(s.cabinetType);
+    const { count, price } = machineSummary(s);
     const tags = [
-      s.cabinetType && `<span class="tag ${cls}">${esc(s.cabinetType)}</span>`,
-      s.cabinets != null && `<span class="tag">${esc(s.cabinets)}台</span>`,
-      s.price && `<span class="tag">${esc(s.price)}</span>`,
+      s.cabinetType && `<span class="tag ${cls}">${esc(TYPE_LABEL[s.cabinetType] || s.cabinetType)}</span>`,
+      count != null && `<span class="tag">${esc(count)}台</span>`,
+      price && `<span class="tag">${esc(price)}</span>`,
       s.paseli === true && `<span class="tag">PASELI ○</span>`,
       s.paseli === false && `<span class="tag">PASELI ×</span>`,
     ].filter(Boolean).join("");
@@ -55,8 +80,11 @@
       <p class="shop-name">${esc(s.name)}</p>
       <p class="shop-addr">${esc(s.address)}</p>
       <div class="shop-tags">${tags}</div>
+      ${s.hours || s.holiday ? `<p class="shop-note">🕒 ${esc(s.hours || "―")}${s.holiday ? `（定休: ${esc(s.holiday)}）` : ""}</p>` : ""}
+      ${s.access ? `<p class="shop-note">🚃 ${esc(s.access)}</p>` : ""}
       ${s.note ? `<p class="shop-note">${esc(s.note)}</p>` : ""}
       <p class="shop-meta">最終確認: ${esc(s.lastVerified)}</p>
+      ${sourcesHtml(s)}
       <div class="shop-actions">
         <a class="btn-primary" href="${gmapsSearch(s)}" target="_blank" rel="noopener">Google マップ</a>
         <a class="btn-secondary" href="${gmapsRoute(s)}" target="_blank" rel="noopener">経路</a>
@@ -77,7 +105,7 @@
   // ---- 絞り込み ----
   function matches(s) {
     if (filters.has("paseli") && s.paseli !== true) return false;
-    const typeFilters = ["新筐体", "旧筐体"].filter((t) => filters.has(t));
+    const typeFilters = ["ピカピカポップ君モデル", "旧筐体"].filter((t) => filters.has(t));
     if (typeFilters.length && !typeFilters.some((t) => s.cabinetType === t || s.cabinetType === "混在")) return false;
     if (query) {
       const hay = `${s.name} ${s.address} ${s.prefecture} ${s.note ?? ""}`.toLowerCase();

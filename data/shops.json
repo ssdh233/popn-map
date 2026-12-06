@@ -2,49 +2,2110 @@
   "$schema": "../schema/shops.schema.json",
   "shops": [
     {
-      "id": "tokyo-001",
-      "name": "サンプルゲームセンター 新宿店",
-      "address": "東京都新宿区西新宿2丁目8-1",
-      "lat": 35.689629,
-      "lng": 139.691772,
-      "prefecture": "東京都",
-      "cabinets": 2,
-      "cabinetType": "新筐体",
-      "price": "100円/2曲",
+      "id": "eag-6df1dcdb3d",
+      "name": "シルクハット本厚木",
+      "address": "神奈川県厚木市中町3-4-22第二会田ビル2F",
+      "lat": 35.44024066,
+      "lng": 139.3629959,
+      "prefecture": "神奈川県",
       "paseli": true,
+      "hours": "9:00～23:45",
+      "holiday": "無し",
+      "cabinetType": "ピカピカポップ君モデル",
       "status": "active",
-      "lastVerified": "2026-12-01",
-      "note": "2台とも新筐体"
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "6df1dcdb3dc4e8da4301001493b6cbb4",
+          "name": "シルクハット本厚木",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=6df1dcdb3dc4e8da4301001493b6cbb4",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県厚木市中町3-4-22第二会田ビル2F",
+          "name": "シルクハット本厚木",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "1508",
+          "name": "シルクハット 本厚木店",
+          "url": "http://popdoko.net/spot.php?id=1508",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-03-05"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "シルクハット本厚木",
+          "name": "シルクハット本厚木",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://silkhat.matahari-entertainment.co.jp/shop/honasugi/",
+      "access": "小田急「本厚木駅」北口より徒歩1分 第二会田ビル"
     },
     {
-      "id": "osaka-001",
-      "name": "サンプルアミューズメント 梅田店",
-      "address": "大阪府大阪市北区梅田3丁目1-1",
-      "lat": 34.701881,
-      "lng": 135.496338,
-      "prefecture": "大阪府",
-      "cabinets": 1,
-      "cabinetType": "旧筐体",
-      "price": "100円/3曲",
-      "paseli": false,
+      "id": "eag-361118b9eb",
+      "name": "神奈川レジャーランド厚木店",
+      "address": "神奈川県厚木市戸室5-31-1",
+      "lat": 35.44802433,
+      "lng": 139.3431365,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "一部24時間営業",
+      "holiday": "無し",
+      "tel": "050-1722-4336",
+      "cabinetType": "ピカピカポップ君モデル",
       "status": "active",
-      "lastVerified": "2026-11-20",
-      "note": ""
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "361118b9ebaffa64042fe3bae977ec6b",
+          "name": "神奈川レジャーランド厚木店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=361118b9ebaffa64042fe3bae977ec6b",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県厚木市戸室5-31-1",
+          "name": "神奈川レジャーランド厚木店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "1255",
+          "name": "神奈川レジャーランド 厚木店",
+          "url": "http://popdoko.net/spot.php?id=1255",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-11-05"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "神奈川レジャーランド厚木",
+          "name": "神奈川レジャーランド厚木店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "http://www.g-sen.net/lb_shop.php/4547/",
+      "access": "小田急本厚木駅よりバスにてアンリツ前バス停下車徒歩1分"
     },
     {
-      "id": "aichi-001",
-      "name": "サンプルゲーム 栄店",
-      "address": "愛知県名古屋市中区栄3丁目1-1",
-      "lat": null,
-      "lng": null,
-      "prefecture": "愛知県",
-      "cabinets": 1,
-      "cabinetType": "新筐体",
-      "price": "100円/2曲",
+      "id": "eag-6e2f5a659c",
+      "name": "イミグランデ大和店",
+      "address": "神奈川県大和市鶴間2-12-27",
+      "lat": 35.49148588,
+      "lng": 139.4547647,
+      "prefecture": "神奈川県",
       "paseli": true,
-      "status": "closed",
-      "lastVerified": "2026-10-05",
-      "note": "閉店済み（出力されない例）"
+      "hours": "10:00～24:00",
+      "holiday": "無し",
+      "tel": "046-277-8571",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "6e2f5a659ca394bbf8adf7a89b27b622",
+          "name": "イミグランデ大和店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=6e2f5a659ca394bbf8adf7a89b27b622",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "access": "小田急鶴間駅徒歩5分"
+    },
+    {
+      "id": "eag-afcca624f9",
+      "name": "タイトーステーション小田原シティモール店",
+      "address": "神奈川県小田原市前川120小田原シティーモールC棟2F",
+      "lat": 35.281376,
+      "lng": 139.193786,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "10:00～24:00",
+      "holiday": "無し",
+      "tel": "0465-45-5052",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "afcca624f9f2666aa62b7c9f86304c02",
+          "name": "タイトーステーション小田原シティモール店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=afcca624f9f2666aa62b7c9f86304c02",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県小田原市前川120小田原シティーモールC棟2F",
+          "name": "タイトーST小田原シティモール店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "817",
+          "name": "タイトーステーション 小田原シティモール店",
+          "url": "http://popdoko.net/spot.php?id=817",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-09-20"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "タイトーst小田原シティモール",
+          "name": "タイトーST小田原シティモール店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.taito.co.jp/store/00001622",
+      "access": "JR鴨宮駅より、徒歩約20分。"
+    },
+    {
+      "id": "eag-bbe5bf00dd",
+      "name": "タイトーステーション小田原店",
+      "address": "神奈川県小田原市栄町1-3-12",
+      "lat": 35.25494514,
+      "lng": 139.1561641,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "10:00～24:00",
+      "holiday": "無し",
+      "tel": "0465-23-2473",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "bbe5bf00ddb0e0cf3934f6f9b297b0fb",
+          "name": "タイトーステーション小田原店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=bbe5bf00ddb0e0cf3934f6f9b297b0fb",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県小田原市栄町1-3-12",
+          "name": "タイトーステーション小田原店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "1041",
+          "name": "タイトーステーション 小田原店",
+          "url": "http://popdoko.net/spot.php?id=1041",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-04-26"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "タイトーステーション小田原",
+          "name": "タイトーステーション小田原店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.taito.co.jp/store/00001640",
+      "access": "小田原駅東口を出てすぐ"
+    },
+    {
+      "id": "eag-152455ce77",
+      "name": "タイトーFステーション向ヶ丘遊園店",
+      "address": "神奈川県川崎市多摩区登戸2718-1",
+      "lat": 35.616404,
+      "lng": 139.565109,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "tel": "044-281-3500",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "152455ce77e2cdb0618a9b7864932318",
+          "name": "タイトーFステーション向ヶ丘遊園店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=152455ce77e2cdb0618a9b7864932318",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県川崎市多摩区登戸2718-1",
+          "name": "タイトーFステーション向ヶ丘遊園店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2823",
+          "name": "タイトーFステーション向ヶ丘遊園店",
+          "url": "http://popdoko.net/spot.php?id=2823",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-10-06"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "タイトーfステーション向ヶ丘遊園",
+          "name": "タイトーFステーション向ヶ丘遊園店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.taito.co.jp/store/00002212",
+      "hours": "10:00~23:00(土日祝は9:00開店、金土祝前日は24:00まで営業)"
+    },
+    {
+      "id": "eag-703eaa20d8",
+      "name": "ラウンドワン川崎大師店",
+      "address": "神奈川県川崎市川崎区殿町1-5-1",
+      "lat": 35.53846653,
+      "lng": 139.741634,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "tel": "044-270-1541",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "703eaa20d8630ee9ae55682a543c9786",
+          "name": "ラウンドワン川崎大師店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=703eaa20d8630ee9ae55682a543c9786",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県川崎市川崎区殿町1-5-1",
+          "name": "ラウンドワン川崎大師店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "1065",
+          "name": "ラウンドワン 川崎大師店",
+          "url": "http://popdoko.net/spot.php?id=1065",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-10-02"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "ラウンドワン川崎大師",
+          "name": "ラウンドワン川崎大師店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "http://www.round1.co.jp/shop/tenpo/kanagawa-kawasaki.html",
+      "hours": "アミューズメントコーナーは平日10:00~、土曜9:00~、日曜8:00~ 23:50"
+    },
+    {
+      "id": "eag-5d8c1cf4e9",
+      "name": "シルクハット川崎ダイス",
+      "address": "神奈川県川崎市川崎区駅前本町8ダイスビルB2F",
+      "lat": 35.5314121,
+      "lng": 139.7002166,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "9:00～24:45",
+      "holiday": "無し",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "5d8c1cf4e9edb6e6fc936dd5efff2322",
+          "name": "シルクハット川崎ダイス",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=5d8c1cf4e9edb6e6fc936dd5efff2322",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県川崎市川崎区駅前本町8ダイスビルB2F",
+          "name": "シルクハット川崎ダイス",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "1166",
+          "name": "シルクハット 川崎ダイス店",
+          "url": "http://popdoko.net/spot.php?id=1166",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-01-09"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "シルクハット川崎ダイス",
+          "name": "シルクハット川崎ダイス",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": false
+        }
+      ],
+      "homepage": "https://silkhat.matahari-entertainment.co.jp/shop/kawasaki-dice/",
+      "access": "JR川崎駅アゼリア地下街と直結、京急川崎駅中央口徒歩1分"
+    },
+    {
+      "id": "eag-49ca9b85b9",
+      "name": "タイトーステーション溝の口店",
+      "address": "神奈川県川崎市高津区溝口1-11-8",
+      "lat": 35.600042,
+      "lng": 139.61245,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "tel": "044-328-9262",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "49ca9b85b9933b0588311266aa97382d",
+          "name": "タイトーステーション溝の口店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=49ca9b85b9933b0588311266aa97382d",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県川崎市高津区溝口1-11-8",
+          "name": "タイトーステーション 溝の口店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2532",
+          "name": "タイトーステーション 溝の口店",
+          "url": "http://popdoko.net/spot.php?id=2532",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-10-17"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "タイトーステーション溝の口",
+          "name": "タイトーステーション溝の口店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.taito.co.jp/gc/store/00002155",
+      "hours": "9:00~24:00"
+    },
+    {
+      "id": "eag-0630fac027",
+      "name": "イミグランデ溝口店",
+      "address": "神奈川県川崎市高津区溝口1-14-7第二カスタムビル",
+      "lat": 35.60052965,
+      "lng": 139.6144859,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "10:00～24:00",
+      "holiday": "無し",
+      "tel": "044-819-8595",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "0630fac027f738f2f884791688e27350",
+          "name": "イミグランデ溝口店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=0630fac027f738f2f884791688e27350",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2793",
+          "name": "イミグランデ溝の口店",
+          "url": "http://popdoko.net/spot.php?id=2793",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-11-03"
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://immigrant.jp/shop/shop_mizonokuti"
+    },
+    {
+      "id": "eag-b561d58785",
+      "name": "ラウンドワンららぽーと湘南平塚店",
+      "address": "神奈川県平塚市天沼10-1ららぽーと湘南平塚店3F",
+      "lat": 35.335825,
+      "lng": 139.354769,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "tel": "0463-25-4051",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "b561d58785c955042af7bc00040c224b",
+          "name": "ラウンドワンららぽーと湘南平塚店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=b561d58785c955042af7bc00040c224b",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県平塚市天沼10-1ららぽーと湘南平塚店3F",
+          "name": "ラウンドワン湘南平塚店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2478",
+          "name": "ラウンドワン ららぽーと湘南平塚店",
+          "url": "http://popdoko.net/spot.php?id=2478",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-09-04"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "ラウンドワンららぽーと湘南平塚",
+          "name": "ラウンドワンららぽーと湘南平塚店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.round1.co.jp/shop/tenpo/kanagawa-hiratsuka.html",
+      "hours": "【平日】10:00~23:59 【土日祝】6:00~23:59"
+    },
+    {
+      "id": "eag-d015e32208",
+      "name": "シルクハット伊勢佐木町",
+      "address": "神奈川県横浜市中区伊勢佐木町3-96日活会館ビル3F",
+      "lat": 35.44281185,
+      "lng": 139.629987,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "9:00～23:45",
+      "holiday": "無し",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "d015e32208a7dab97acd422cc9e8440f",
+          "name": "シルクハット伊勢佐木町",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=d015e32208a7dab97acd422cc9e8440f",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県横浜市中区伊勢佐木町3-96日活会館ビル3F",
+          "name": "シルクハット伊勢佐木町",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "196",
+          "name": "シルクハット 伊勢佐木町店",
+          "url": "http://popdoko.net/spot.php?id=196",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2025-12-30"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "シルクハット伊勢佐木町",
+          "name": "シルクハット伊勢佐木町",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://silkhat.matahari-entertainment.co.jp/shop/isesaki/",
+      "access": "JR関内駅北口より徒歩7分・京急線日ノ出町より徒歩6分・横浜市営地下鉄ブルーライン伊勢佐木長者町駅より徒歩4分"
+    },
+    {
+      "id": "eag-69e921ffa8",
+      "name": "AMFマーズ",
+      "address": "神奈川県横浜市中区長者町6-106",
+      "lat": 35.44284793,
+      "lng": 139.6311041,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "8:30～翌1:00",
+      "holiday": "無し",
+      "tel": "045-243-6033",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "69e921ffa8b1dfdc4a04412fe1527dad",
+          "name": "AMFマーズ",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=69e921ffa8b1dfdc4a04412fe1527dad",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2809",
+          "name": "AMFマーズ",
+          "url": "http://popdoko.net/spot.php?id=2809",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-10-03"
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://x.com/ARFMARS1",
+      "access": "JR「関内駅」下車徒歩3分"
+    },
+    {
+      "id": "eag-9fa269ad4c",
+      "name": "タイトーステーション戸塚西口店",
+      "address": "神奈川県横浜市戸塚区戸塚町4023",
+      "lat": 35.399502,
+      "lng": 139.531856,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "10:00～24:00",
+      "holiday": "無し",
+      "tel": "045-881-6757",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "9fa269ad4c661d62961ffb14b08cc539",
+          "name": "タイトーステーション戸塚西口店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=9fa269ad4c661d62961ffb14b08cc539",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県横浜市戸塚区戸塚町4023",
+          "name": "タイトーステーション戸塚西口店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "758",
+          "name": "タイトーステーション 戸塚西口店",
+          "url": "http://popdoko.net/spot.php?id=758",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-01-19"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "タイトーステーション戸塚西口",
+          "name": "タイトーステーション戸塚西口店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.taito.co.jp/gc/store/00001108",
+      "access": "JR戸塚駅西口・市営地下鉄戸塚駅より徒歩5分。"
+    },
+    {
+      "id": "eag-f1958e729a",
+      "name": "イミグランデ日吉店",
+      "address": "神奈川県横浜市港北区日吉2-2-4日吉ビル",
+      "lat": 35.554136,
+      "lng": 139.646509,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "8:00～24:00",
+      "holiday": "無し",
+      "tel": "045-624-8633",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "f1958e729a8820c531ff6ed93c6932a5",
+          "name": "イミグランデ日吉店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=f1958e729a8820c531ff6ed93c6932a5",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県横浜市港北区日吉2-2-4日吉ビル",
+          "name": "イミグランデ日吉店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2786",
+          "name": "イミグランデ日吉店 3号館",
+          "url": "http://popdoko.net/spot.php?id=2786",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-07-21"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "イミグランデ日吉",
+          "name": "イミグランデ日吉店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://immigrant.jp/shop/shop_hiyoshi"
+    },
+    {
+      "id": "eag-86a2ef9c4c",
+      "name": "ラウンドワン横浜綱島店",
+      "address": "神奈川県横浜市港北区樽町2-6-40T-PLATZ",
+      "lat": 35.53198182,
+      "lng": 139.6371126,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "tel": "045-533-6151",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "86a2ef9c4cb247967747da666d403676",
+          "name": "ラウンドワン横浜綱島店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=86a2ef9c4cb247967747da666d403676",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県横浜市港北区樽町2-6-40T-PLATZ",
+          "name": "ラウンドワン横浜綱島店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "386",
+          "name": "ラウンドワン 横浜綱島店",
+          "url": "http://popdoko.net/spot.php?id=386",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-06-16"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "ラウンドワン横浜綱島",
+          "name": "ラウンドワン横浜綱島店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "http://www.round1.co.jp/shop/tenpo/kanagawa-yokohamatunasima.html",
+      "hours": "9:00~翌6:00"
+    },
+    {
+      "id": "eag-6f570f9aa2",
+      "name": "GiGO綱島",
+      "address": "神奈川県横浜市港北区綱島西2-6-29城田ビル3F",
+      "lat": 35.5364623,
+      "lng": 139.6324113,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "tel": "070-1458-9945",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "6f570f9aa2b4baa7243dbbebb27f8052",
+          "name": "GiGO綱島",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=6f570f9aa2b4baa7243dbbebb27f8052",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県横浜市港北区綱島西2-6-29城田ビル3F",
+          "name": "GiGO綱島",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2784",
+          "name": "GiGO綱島",
+          "url": "http://popdoko.net/spot.php?id=2784",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-04-20"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "gigo綱島",
+          "name": "GiGO綱島",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.gigo.co.jp/shops/tsunashima",
+      "hours": "10:00~23:30"
+    },
+    {
+      "id": "eag-e1aa55aaf5",
+      "name": "GiGO新杉田",
+      "address": "神奈川県横浜市磯子区杉田1-1-1らびすた新杉田2F",
+      "lat": 35.38563947,
+      "lng": 139.6189989,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "tel": "070-1458-9950",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "e1aa55aaf588d04ba89e122a2391b2a6",
+          "name": "GiGO新杉田",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=e1aa55aaf588d04ba89e122a2391b2a6",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県横浜市磯子区杉田1-1-1らびすた新杉田2F",
+          "name": "GiGO新杉田",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2779",
+          "name": "GiGO新杉田",
+          "url": "http://popdoko.net/spot.php?id=2779",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-10-17"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "gigo新杉田",
+          "name": "GiGO新杉田",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.gigo.co.jp/shops/shinsugita",
+      "hours": "10:00〜23:00"
+    },
+    {
+      "id": "eag-92b6309a71",
+      "name": "タイトーステーション横浜西口五番街店",
+      "address": "神奈川県横浜市西区南幸1-12-9",
+      "lat": 35.464648,
+      "lng": 139.619593,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "平日10:00～23:50 土日祝日9:00～23:50",
+      "holiday": "無し",
+      "tel": "045-411-5288",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "92b6309a71a45b616849ca71929e3f73",
+          "name": "タイトーステーション横浜西口五番街店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=92b6309a71a45b616849ca71929e3f73",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県横浜市西区南幸1-12-9",
+          "name": "タイトーステーション 横浜西口五番街店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "1736",
+          "name": "タイトーステーション 横浜西口五番街店",
+          "url": "http://popdoko.net/spot.php?id=1736",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-08-18"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "タイトーステーション横浜西口五番街",
+          "name": "タイトーステーション横浜西口五番街店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.taito.co.jp/store/00001965",
+      "access": "JR・相鉄線・東横線・みなとみらい線 横浜駅より徒歩3分"
+    },
+    {
+      "id": "eag-b615655202",
+      "name": "ラウンドワン横浜駅西口店",
+      "address": "神奈川県横浜市西区南幸2-8-16",
+      "lat": 35.46393717,
+      "lng": 139.6180549,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "tel": "045-412-0880",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "b61565520299919f01b71b7f8cddd278",
+          "name": "ラウンドワン横浜駅西口店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=b61565520299919f01b71b7f8cddd278",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県横浜市西区南幸2-8-16",
+          "name": "ラウンドワン横浜駅西口店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "1450",
+          "name": "ラウンドワン 横浜駅西口店",
+          "url": "http://popdoko.net/spot.php?id=1450",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-09-30"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "ラウンドワン横浜駅西口",
+          "name": "ラウンドワン横浜駅西口店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.round1.co.jp/shop/tenpo/kanagawa-yokohamaekinisiguti.html",
+      "hours": "【平日】8:00~23:59 【土日祝】6:00~23:59"
+    },
+    {
+      "id": "eag-13781e997a",
+      "name": "GiGO港北インター",
+      "address": "神奈川県横浜市都筑区東方町321-6",
+      "lat": 35.51925659,
+      "lng": 139.5847927,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "10:00～24:00",
+      "holiday": "無し",
+      "tel": "045-474-6604",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "13781e997aa85fd475f15fb88f6e2567",
+          "name": "GiGO港北インター",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=13781e997aa85fd475f15fb88f6e2567",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県横浜市都筑区東方町321-6",
+          "name": "ドラマ港北インター店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "325",
+          "name": "GiGO 港北インター",
+          "url": "http://popdoko.net/spot.php?id=325",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-08-20"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "ドラマ港北インター",
+          "name": "ドラマ港北インター店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.gigo.co.jp/shops/yokohama-kohoku-inter",
+      "access": "第三京浜港北IC右側交差点左折約500M"
+    },
+    {
+      "id": "eag-4ed943f5e2",
+      "name": "GiGOセンター南",
+      "address": "神奈川県横浜市都筑区茅ケ崎中央3-25",
+      "lat": 35.54468479,
+      "lng": 139.5746128,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "tel": "070-1459-0779",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "4ed943f5e28b7230c63c5a695d2c417d",
+          "name": "GiGOセンター南",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=4ed943f5e28b7230c63c5a695d2c417d",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県横浜市都筑区茅ケ崎中央3-25",
+          "name": "GiGOセンター南",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2787",
+          "name": "GiGOセンター南",
+          "url": "http://popdoko.net/spot.php?id=2787",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-05-05"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "gigoセンター南",
+          "name": "GiGOセンター南",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.gigo.co.jp/shops/center-minami",
+      "hours": "10:00~22:00(金・土は23:00閉店)"
+    },
+    {
+      "id": "eag-8bc4fadac9",
+      "name": "ラウンドワンさいか屋横須賀店",
+      "address": "神奈川県横須賀市大滝町1-13さいか屋横須賀店本館6F",
+      "lat": 35.28214943,
+      "lng": 139.6695932,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "tel": "046-876-8208",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "8bc4fadac94cb95005fff8d147924f6e",
+          "name": "ラウンドワンさいか屋横須賀店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=8bc4fadac94cb95005fff8d147924f6e",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2811",
+          "name": "ラウンドワン さいか屋横須賀店",
+          "url": "http://popdoko.net/spot.php?id=2811",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-10-03"
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.round1.co.jp/shop/tenpo/kanagawa-yokosuka.html",
+      "hours": "10:00~翌6:00 (アミューズメントコーナー 10:00~23:59)"
+    },
+    {
+      "id": "eag-213ff18c02",
+      "name": "タイトーステーション海老名ビナウォーク店",
+      "address": "神奈川県海老名市中央1-18-1ビナウォーク6番館2F",
+      "lat": 35.452455,
+      "lng": 139.395834,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "10:00～24:00",
+      "holiday": "無し",
+      "tel": "046-292-5160",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "213ff18c023db731a284e638713c1173",
+          "name": "タイトーステーション海老名ビナウォーク店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=213ff18c023db731a284e638713c1173",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県海老名市中央1-18-1ビナウォーク6-館2F",
+          "name": "タイトーST海老名ビナウォーク店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "1737",
+          "name": "タイトーステーション 海老名ビナウォーク店",
+          "url": "http://popdoko.net/spot.php?id=1737",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-03-13"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "タイトーステーション海老名ビナウォーク",
+          "name": "タイトーステーション海老名ビナウォーク店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.taito.co.jp/store/00001748",
+      "access": "JR相模線、相鉄線、小田急線、海老名駅より徒歩5分"
+    },
+    {
+      "id": "eag-1c6e33eaf9",
+      "name": "GiGO相模原",
+      "address": "神奈川県相模原市中央区中央2-1-5ムトス内",
+      "lat": 35.57350902,
+      "lng": 139.3710322,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "10:00～24:00",
+      "holiday": "無し",
+      "tel": "080-7465-6268",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "1c6e33eaf98ce68161c2ad2be634a27d",
+          "name": "GiGO相模原",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=1c6e33eaf98ce68161c2ad2be634a27d",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県相模原市中央区中央2-1-5ムトス内",
+          "name": "GiGO相模原",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "553",
+          "name": "GiGO相模原",
+          "url": "http://popdoko.net/spot.php?id=553",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-10-03"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "gigo相模原",
+          "name": "GiGO相模原",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        },
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://tempo.gendagigo.jp/am/m_sagamihara",
+      "access": "JR横浜線相模原駅徒歩15分国道16号線近く"
+    },
+    {
+      "id": "eag-cd09b9e946",
+      "name": "GiGO相模大野",
+      "address": "神奈川県相模原市南区相模大野3-13-2フレスコビル3F",
+      "lat": 35.532177,
+      "lng": 139.436075,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "tel": "070-1458-9839",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "cd09b9e9460785557be8e87852306235",
+          "name": "GiGO相模大野",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=cd09b9e9460785557be8e87852306235",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県相模原市南区相模大野3-13-2フレスコビル3F",
+          "name": "GiGO相模大野",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2774",
+          "name": "GiGO相模大野",
+          "url": "http://popdoko.net/spot.php?id=2774",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-03-03"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "gigo相模大野",
+          "name": "GiGO相模大野",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.gigo.co.jp/shops/sagamiohno",
+      "hours": "10:00〜23:00"
+    },
+    {
+      "id": "eag-ee3efa738e",
+      "name": "アピナ橋本店",
+      "address": "神奈川県相模原市緑区西橋本5-1-1ラ･フロール駐車場棟1F",
+      "lat": 35.597682,
+      "lng": 139.337035,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "10:00～24:00",
+      "holiday": "無し",
+      "tel": "042-703-6033",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "ee3efa738edf28754508c57abbd4fd9d",
+          "name": "アピナ橋本店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=ee3efa738edf28754508c57abbd4fd9d",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県相模原市緑区西橋本5-1-1ラ・フロール駐車場棟1F",
+          "name": "アピナ橋本店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2174",
+          "name": "アピナ橋本店",
+          "url": "http://popdoko.net/spot.php?id=2174",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-07-21"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "アピナ橋本",
+          "name": "アピナ橋本店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.kyowa-corp.co.jp/am/shop/14-01",
+      "access": "橋本駅から徒歩10分 八王子バイパスから津久井街道へ繋がる側道に入ってすぐ"
+    },
+    {
+      "id": "eag-44c75f26fa",
+      "name": "タイトーステーション藤沢店",
+      "address": "神奈川県藤沢市南藤沢21-1",
+      "lat": 35.337282,
+      "lng": 139.487332,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "10:00～23:50",
+      "holiday": "無し",
+      "tel": "0466-47-9153",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "44c75f26fac01903fddef4acaccb1490",
+          "name": "タイトーステーション藤沢店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=44c75f26fac01903fddef4acaccb1490",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県藤沢市南藤沢21-1",
+          "name": "タイトーステーション藤沢店",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "1699",
+          "name": "タイトーステーション 藤沢店",
+          "url": "http://popdoko.net/spot.php?id=1699",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-02-06"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "タイトーステーション藤沢",
+          "name": "タイトーステーション藤沢店",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://www.taito.co.jp/store/00002130"
+    },
+    {
+      "id": "eag-a8931e8c8e",
+      "name": "シルクハット大船",
+      "address": "神奈川県鎌倉市大船1-24大船駅前ビル1-3F",
+      "lat": 35.35325232,
+      "lng": 139.5325488,
+      "prefecture": "神奈川県",
+      "paseli": true,
+      "hours": "9:00～23:45",
+      "holiday": "無し",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "lastVerified": "2026-12-06",
+      "note": "",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "a8931e8c8eb4b1bd8390b063e3cef21f",
+          "name": "シルクハット大船",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=a8931e8c8eb4b1bd8390b063e3cef21f",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popn29-tenpo",
+          "ref": "神奈川県鎌倉市大船1-24大船駅前ビル1-3F",
+          "name": "シルクハット大船",
+          "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
+        {
+          "id": "popdoko",
+          "ref": "2768",
+          "name": "シルクハット 大船店",
+          "url": "http://popdoko.net/spot.php?id=2768",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ],
+          "updatedAt": "2026-01-19"
+        },
+        {
+          "id": "sheet-pikapo",
+          "ref": "シルクハット大船",
+          "name": "シルクハット大船",
+          "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit?gid=1219015804#gid=1219015804",
+          "fetchedAt": "2026-12-06",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ],
+      "machines": [
+        {
+          "version": "ハイチアーズ",
+          "price": "100円",
+          "songs": "3曲",
+          "cabinet": "ピカピカ",
+          "paseli": true
+        }
+      ],
+      "homepage": "https://silkhat.matahari-entertainment.co.jp/shop/ofuna/",
+      "access": "JR大船駅徒歩1分"
     }
-  ]
+  ],
+  "sources": {
+    "eagate-pmpm": {
+      "name": "e-amusement 設置店舗検索（pop'n music ピカピカポップ君モデル）",
+      "shortName": "e-amusement",
+      "url": "https://p.eagate.573.jp/game/facility/search/p/index.html?gkey=PMPM",
+      "favicon": "https://p.eagate.573.jp/img/p/favicon.ico",
+      "notes": "KONAMI 公式の設置店舗検索。gkey=PMPM はピカピカポップ君モデル。公式サイトでは「最新の設置状況」はこちらで確認するよう案内されている。座標・営業時間・PASELI 対応あり、台数・料金はなし。",
+      "lastFetched": "2026-12-06",
+      "fetchedPrefectures": [
+        "神奈川県"
+      ]
+    },
+    "popn29-tenpo": {
+      "name": "pop'n music High☆Cheers!! 公式サイト 設置店舗情報",
+      "shortName": "公式店舗ページ",
+      "url": "https://p.eagate.573.jp/game/popn/popn29/tenpo/index.html",
+      "dataUrl": "https://p.eagate.573.jp/game/popn/popn29/tenpo/data/tenpo.html",
+      "favicon": "https://eacache.s.konaminet.jp/game/popn/popn29/images/s/common/btn_shop.png",
+      "notes": "pop'n music 公式サイトの店舗ページ。2025/12/23 のお知らせで「近々遊べるようになるお店」のリストとして公開された。今後の予定店舗も含まれるため、ここにしか載っていない店舗は取り込まず、他のソースで設置が確認できた店舗の出典としてだけ使う。店名と住所のみ（全角表記）。",
+      "lastFetched": "2026-12-06",
+      "fetchedPrefectures": [
+        "神奈川県"
+      ]
+    },
+    "popdoko": {
+      "name": "ぽぷどこ（ポップン設置店舗情報）",
+      "shortName": "ぽぷどこ",
+      "url": "http://popdoko.net/",
+      "favicon": "http://popdoko.net/img/pop-r.gif",
+      "notes": "有志がユーザー投稿で運営しているポップン設置店舗サイト（試験運用中）。台ごとのバージョン・料金・曲数・筐体・PASELI、住所（建物名なし）、営業時間、行き方あり。旧筐体・液晶筐体の店舗も載っているが、筐体が「ピカピカ」の台がある店舗だけを取り込む。投稿情報なので古い場合がある。",
+      "lastFetched": "2026-12-06",
+      "fetchedPrefectures": [
+        "神奈川県"
+      ]
+    },
+    "sheet-pikapo": {
+      "name": "ピカピカポップ君モデル 入荷情報まとめ（Google スプレッドシート）",
+      "shortName": "入荷情報スプレッドシート",
+      "url": "https://docs.google.com/spreadsheets/d/1FzrZ-n_iWRnjKKQqafNckGnkh6T0Uw9yBKvM9Rt1K-o/edit",
+      "favicon": "https://ssl.gstatic.com/docs/spreadsheets/favicon3.ico",
+      "notes": "有志がまとめているピカピカポップ君モデルの入荷情報。地方ごとのタブに、入荷日（または「稼働中」）・店名・備考・情報ソース（店舗の公式 X など）が載っている。入荷予定の店舗も含まれ、住所もないため、店名で既存の店舗と照合して出典としてだけ使う（入荷日・備考などの予定情報は取り込まない）。",
+      "tabs": [
+        {
+          "gid": "1219015804",
+          "label": "南関東",
+          "prefectures": [
+            "埼玉県",
+            "千葉県",
+            "東京都",
+            "神奈川県"
+          ]
+        }
+      ],
+      "lastFetched": "2026-12-06",
+      "fetchedPrefectures": [
+        "神奈川県"
+      ]
+    }
+  }
 }

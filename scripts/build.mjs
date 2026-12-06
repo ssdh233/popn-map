@@ -5,13 +5,14 @@
 // 緯度経度が空の店舗は、国土地理院の住所検索APIで自動補完して data/shops.json に書き戻す。
 // オフラインで動かすときは `npm run build -- --no-geocode`
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const root = new URL("../", import.meta.url);
 const SRC = new URL("data/shops.json", root);
 const DIST = new URL("dist/", root);
 const NO_GEOCODE = process.argv.includes("--no-geocode");
 
-const CABINET_TYPES = ["新筐体", "旧筐体", "混在", "不明"];
+const CABINET_TYPES = ["ピカピカポップ君モデル", "旧筐体", "混在", "不明"];
 const STATUSES = ["active", "closed", "removed", "unconfirmed"];
 
 const rawText = readFileSync(SRC, "utf8");
@@ -99,9 +100,26 @@ cpSync(new URL("node_modules/leaflet/dist/images/", root), new URL("images/", ve
 cpSync(new URL("node_modules/leaflet.markercluster/dist/leaflet.markercluster-global.js", root), new URL("markercluster.js", vendor));
 cpSync(new URL("node_modules/leaflet.markercluster/dist/MarkerCluster.Default.css", root), new URL("markercluster.css", vendor));
 
+// キャッシュ対策: 自作の JS/CSS の参照に内容のハッシュを付ける（更新後に古いファイルが使われないように）
+{
+  const indexUrl = new URL("index.html", DIST);
+  let html = readFileSync(indexUrl, "utf8");
+  for (const file of ["app.js", "config.js", "style.css"]) {
+    const hash = createHash("sha1").update(readFileSync(new URL(file, DIST))).digest("hex").slice(0, 8);
+    html = html.replace(`"${file}"`, `"${file}?v=${hash}"`);
+  }
+  writeFileSync(indexUrl, html);
+}
+
 // サイト用の公開データ
 const mapped = active.filter((s) => s.lat != null);
-const publicShops = mapped.map(({ status, ...rest }) => rest);
+const publicShops = mapped.map(({ status, sources, ...rest }) => ({
+  ...rest,
+  sources: (sources ?? []).map((src) => {
+    const meta = data.sources?.[src.id] ?? {};
+    return { name: meta.name, shortName: meta.shortName ?? meta.name, url: src.url ?? meta.url, favicon: meta.favicon };
+  }),
+}));
 writeFileSync(
   new URL("shops.json", DIST),
   JSON.stringify({ updatedAt: new Date().toISOString(), shops: publicShops })
@@ -119,7 +137,11 @@ const columns = [
   ["料金", (s) => s.price ?? ""],
   ["PASELI", (s) => (s.paseli == null ? "" : s.paseli ? "○" : "×")],
   ["最終確認日", (s) => s.lastVerified],
+  ["営業時間", (s) => s.hours ?? ""],
+  ["定休日", (s) => s.holiday ?? ""],
+  ["アクセス", (s) => s.access ?? ""],
   ["備考", (s) => s.note ?? ""],
+  ["出典", (s) => (s.sources ?? []).map((x) => data.sources?.[x.id]?.shortName ?? x.id).join(" / ")],
   ["ID", (s) => s.id],
 ];
 const esc = (v) => {

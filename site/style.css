@@ -207,3 +207,5 @@ button.hist-name:hover { text-decoration-color: var(--pink); }
 .hist-detail { color: var(--sub); font-size: 12px; overflow-wrap: anywhere; }
 .history button.hist-name { width: auto; padding: 0; display: inline; justify-self: start; }
 .history button.hist-name:hover { background: none; }
+.tag.campaign { background: #fff4d6; color: #9a6400; text-decoration: none; }
+.tag.campaign:hover { text-decoration: underline; }

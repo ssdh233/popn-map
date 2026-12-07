@@ -6,7 +6,8 @@
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",
     "serve": "node scripts/serve.mjs",
-    "fetch": "node scripts/fetch.mjs"
+    "fetch": "node scripts/fetch.mjs",
+    "campaigns": "node scripts/campaigns.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

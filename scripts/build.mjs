@@ -119,7 +119,7 @@ const publicShops = mapped.map(({ status, sources, ...rest }) => ({
 }));
 writeFileSync(
   new URL("shops.json", DIST),
-  JSON.stringify({ updatedAt: new Date().toISOString(), shops: publicShops })
+  JSON.stringify({ updatedAt: new Date().toISOString(), campaigns: data.campaigns ?? {}, shops: publicShops })
 );
 
 // サイト用の更新履歴（ソースIDを表示名に置き換える）

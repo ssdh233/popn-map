@@ -40,6 +40,10 @@
   let here = null; // 現在地 {lat, lng}
   let hereMarker = null;
   const filters = new Set();
+  let campaigns = {}; // キャンペーンの情報（shops.json の campaigns）
+  const todayJst = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+  // 期間が終わっていないキャンペーンだけ
+  const activeCampaigns = (s) => (s.campaigns ?? []).filter((id) => campaigns[id] && !(campaigns[id].end && todayJst > campaigns[id].end));
   let query = "";
 
   // ---- Google マップへのリンク ----
@@ -66,6 +70,10 @@
       s.price && `<span class="tag">${esc(s.price)}</span>`,
       s.paseli === true && `<span class="tag">PASELI ○</span>`,
       s.paseli === false && `<span class="tag">PASELI ×</span>`,
+      ...activeCampaigns(s).map((id) => {
+        const cp = campaigns[id];
+        return `<a class="tag campaign" href="${esc(cp.url)}" target="_blank" rel="noopener" title="${esc(cp.name)}">🎁 ${esc(cp.label)}</a>`;
+      }),
     ].filter(Boolean).join("");
     return `
       <p class="shop-name">${esc(s.name)}</p>
@@ -96,6 +104,9 @@
   // ---- 絞り込み ----
   function matches(s) {
     if (filters.has("paseli") && s.paseli !== true) return false;
+    for (const f of filters) {
+      if (f.startsWith("campaign:") && !activeCampaigns(s).includes(f.slice(9))) return false;
+    }
     const typeFilters = ["ピカピカポップ君モデル", "旧筐体"].filter((t) => filters.has(t));
     if (typeFilters.length && !typeFilters.some((t) => s.cabinetType === t || s.cabinetType === "混在")) return false;
     if (query) {
@@ -212,14 +223,31 @@
     query = e.target.value.trim().toLowerCase();
     render();
   });
-  document.querySelectorAll(".chip").forEach((chip) =>
+  const bindChip = (chip) =>
     chip.addEventListener("click", () => {
       const f = chip.dataset.filter;
       filters.has(f) ? filters.delete(f) : filters.add(f);
       chip.setAttribute("aria-pressed", String(filters.has(f)));
       render();
-    })
-  );
+    });
+  document.querySelectorAll(".chip").forEach(bindChip);
+
+  // 実施中のキャンペーンの絞り込みボタンを追加する
+  function addCampaignChips() {
+    const box = document.querySelector(".chips");
+    for (const [id, cp] of Object.entries(campaigns)) {
+      if (cp.end && todayJst > cp.end) continue;
+      if (!shops.some((s) => activeCampaigns(s).includes(id))) continue;
+      const chip = document.createElement("button");
+      chip.className = "chip";
+      chip.dataset.filter = `campaign:${id}`;
+      chip.setAttribute("aria-pressed", "false");
+      chip.title = cp.name;
+      chip.textContent = `🎁 ${cp.label}`;
+      box.appendChild(chip);
+      bindChip(chip);
+    }
+  }
   $("toggle-list").addEventListener("click", () => setPanel($("panel").hidden));
   $("close-list").addEventListener("click", () => setPanel(false));
   $("list").addEventListener("click", (e) => {
@@ -252,7 +280,9 @@
   fetch("shops.json", { cache: "no-cache" })
     .then((r) => r.json())
     .then((data) => {
+      campaigns = data.campaigns ?? {};
       shops = data.shops.map((s) => ({ ...s, marker: makeMarker(s) }));
+      addCampaignChips();
       if (data.updatedAt) {
         $("updated").textContent = "データ更新: " + new Date(data.updatedAt).toLocaleDateString("ja-JP");
       }

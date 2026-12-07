@@ -93,7 +93,9 @@
   function makeMarker(s) {
     const icon = L.divIcon({
       className: "",
-      html: `<div class="pin ${typeClass(s.cabinetType)}"></div>`,
+      html: `<div class="pin-wrap"><div class="pin ${typeClass(s.cabinetType)}"></div>${
+        activeCampaigns(s).length ? `<span class="pin-badge" aria-hidden="true">🎁</span>` : ""
+      }</div>`,
       iconSize: [26, 26],
       iconAnchor: [13, 26],
       popupAnchor: [0, -24],

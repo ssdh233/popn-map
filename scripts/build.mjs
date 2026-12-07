@@ -4,7 +4,7 @@
 //   - shops.csv   … Google マイマップのインポート用
 // 緯度経度が空の店舗は、国土地理院の住所検索APIで自動補完して data/shops.json に書き戻す。
 // オフラインで動かすときは `npm run build -- --no-geocode`
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const root = new URL("../", import.meta.url);
@@ -26,7 +26,7 @@ const ids = new Set();
 
 shops.forEach((s, i) => {
   const at = `shops[${i}] (${s.id ?? "idなし"})`;
-  for (const key of ["id", "name", "address", "prefecture", "status", "lastVerified"]) {
+  for (const key of ["id", "name", "address", "prefecture", "status"]) {
     if (!s[key]) errors.push(`${at}: ${key} がありません`);
   }
   if (s.id && !/^[a-z0-9-]+$/.test(s.id)) errors.push(`${at}: id は英小文字・数字・ハイフンのみ`);
@@ -34,13 +34,10 @@ shops.forEach((s, i) => {
   ids.add(s.id);
   if (s.status && !STATUSES.includes(s.status)) errors.push(`${at}: status が不正 (${s.status})`);
   if (s.cabinetType && !CABINET_TYPES.includes(s.cabinetType)) errors.push(`${at}: cabinetType が不正 (${s.cabinetType})`);
-  if (s.lastVerified && !/^\d{4}-\d{2}-\d{2}$/.test(s.lastVerified)) errors.push(`${at}: lastVerified は YYYY-MM-DD`);
-  if ((s.lat == null) !== (s.lng == null)) errors.push(`${at}: lat と lng は両方入れるか両方空に`);
-
-  if (s.status === "active" && s.lastVerified) {
-    const days = (Date.now() - Date.parse(s.lastVerified)) / 86400000;
-    if (days > 180) warnings.push(`${at}: 最終確認から${Math.floor(days)}日経過`);
+  for (const key of ["firstSeen", "updatedAt"]) {
+    if (s[key] && !/^\d{4}-\d{2}-\d{2}$/.test(s[key])) errors.push(`${at}: ${key} は YYYY-MM-DD`);
   }
+  if ((s.lat == null) !== (s.lng == null)) errors.push(`${at}: lat と lng は両方入れるか両方空に`);
 });
 
 if (errors.length) {
@@ -125,6 +122,24 @@ writeFileSync(
   JSON.stringify({ updatedAt: new Date().toISOString(), shops: publicShops })
 );
 
+// サイト用の更新履歴（ソースIDを表示名に置き換える）
+const HISTORY = new URL("data/history.json", root);
+const history = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY, "utf8")) : { entries: [] };
+const sourceLabel = (id) => data.sources?.[id]?.shortName ?? id;
+writeFileSync(
+  new URL("history.json", DIST),
+  JSON.stringify({
+    entries: history.entries.map((e) => ({
+      ...e,
+      changes: e.changes.map((ch) => ({
+        ...ch,
+        ...(ch.sourcesAdded && { sourcesAdded: ch.sourcesAdded.map(sourceLabel) }),
+        ...(ch.sourcesRemoved && { sourcesRemoved: ch.sourcesRemoved.map(sourceLabel) }),
+      })),
+    })),
+  })
+);
+
 // マイマップ用 CSV
 const columns = [
   ["店舗名", (s) => s.name],
@@ -136,7 +151,7 @@ const columns = [
   ["筐体", (s) => s.cabinetType ?? "不明"],
   ["料金", (s) => s.price ?? ""],
   ["PASELI", (s) => (s.paseli == null ? "" : s.paseli ? "○" : "×")],
-  ["最終確認日", (s) => s.lastVerified],
+  ["最終更新日", (s) => s.updatedAt ?? ""],
   ["営業時間", (s) => s.hours ?? ""],
   ["定休日", (s) => s.holiday ?? ""],
   ["アクセス", (s) => s.access ?? ""],

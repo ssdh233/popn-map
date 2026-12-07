@@ -34,9 +34,6 @@
           "notes": {
             "type": "string"
           },
-          "lastFetched": {
-            "type": "string"
-          },
           "fetchedPrefectures": {
             "type": "array",
             "items": {
@@ -88,8 +85,7 @@
         "name",
         "address",
         "prefecture",
-        "status",
-        "lastVerified"
+        "status"
       ],
       "additionalProperties": false,
       "properties": {
@@ -163,11 +159,6 @@
           ],
           "description": "active以外はCSVに出力しない"
         },
-        "lastVerified": {
-          "type": "string",
-          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-          "description": "最終確認日 YYYY-MM-DD"
-        },
         "note": {
           "type": "string",
           "description": "備考"
@@ -210,9 +201,6 @@
               "url": {
                 "type": "string"
               },
-              "fetchedAt": {
-                "type": "string"
-              },
               "name": {
                 "type": "string",
                 "description": "そのソースでの店名（照合用）"
@@ -223,13 +211,19 @@
                   "type": "string"
                 },
                 "description": "そのソースから分かる筐体"
-              },
-              "updatedAt": {
-                "type": "string",
-                "description": "ソース側の最終更新日"
               }
             }
           }
+        },
+        "firstSeen": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "初めて取り込んだ日"
+        },
+        "updatedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "内容が最後に変わった日（取得しただけでは変わらない）"
         }
       }
     }

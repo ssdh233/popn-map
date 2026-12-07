@@ -1,22 +1,33 @@
-# main に push されたら地図サイトをビルドして GitHub Pages に公開する
-name: Deploy map
+# 地図サイトの更新と公開
+#   - 毎日 JST 6:00 に3つのソースから店舗を取得し、変化があればコミットする
+#   - main に push されたとき・手動実行のときも公開する
+# Actions が自分で push したコミットでは別のワークフローが起動しないため、
+# 取得 → コミット → ビルド → 公開を1つのワークフローで続けて行う。
+name: Update and deploy map
 
 on:
+  schedule:
+    - cron: "0 21 * * *" # UTC 21:00 = JST 6:00
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      fetch:
+        description: "店舗データを取得してから公開する"
+        type: boolean
+        default: true
 
 permissions:
-  contents: read
+  contents: write # 取得したデータのコミット用
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  update-and-deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -28,7 +39,25 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+
+      - name: Fetch shop data
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.fetch)
+        run: npm run fetch
+
+      - name: Commit data changes
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.fetch)
+        run: |
+          if git diff --quiet -- data/; then
+            echo "店舗データに変化なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Update shop data ($(TZ=Asia/Tokyo date +%F))"
+          git push
+
+      - run: npm run build -- --no-geocode
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

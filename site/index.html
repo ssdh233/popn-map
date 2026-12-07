@@ -40,10 +40,14 @@
 
   <aside id="panel" class="panel" hidden>
     <div class="panel-head">
-      <strong id="list-heading">店舗一覧</strong>
+      <div class="tabs" role="tablist">
+        <button id="tab-list" class="tab" role="tab" data-tab="list" aria-selected="true">店舗一覧</button>
+        <button id="tab-history" class="tab" role="tab" data-tab="history" aria-selected="false">更新履歴</button>
+      </div>
       <button id="close-list" class="icon-btn" aria-label="閉じる">×</button>
     </div>
-    <ul id="list" class="list"></ul>
+    <ul id="list" class="list" role="tabpanel"></ul>
+    <div id="history" class="list history" role="tabpanel" hidden></div>
     <footer class="panel-foot">
       <a id="mymaps-link" class="link-btn" target="_blank" rel="noopener" hidden>Google マップのアプリで見る</a>
       <a id="report-link" class="link-btn ghost" target="_blank" rel="noopener" hidden>情報を提供する</a>

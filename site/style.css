@@ -172,3 +172,38 @@ h1 {
 .source-link { display: inline-flex; align-items: center; gap: 4px; color: var(--sub); text-decoration: none; }
 .source-link:hover { text-decoration: underline; }
 .source-link img { width: 16px; height: 16px; border-radius: 3px; object-fit: contain; }
+
+/* ---- パネルのタブ ---- */
+.tabs { display: flex; gap: 4px; }
+.tab {
+  border: none; background: none; font: inherit; font-size: 14px; font-weight: 700;
+  color: var(--sub); padding: 6px 10px; border-radius: 8px; cursor: pointer;
+}
+.tab[aria-selected="true"] { color: var(--ink); background: #f1f2f6; }
+
+/* ---- 更新履歴 ---- */
+.history[hidden] { display: none; }
+.history .empty { padding: 24px 16px; color: var(--sub); text-align: center; font-size: 13px; line-height: 1.7; }
+.hist-day { border-bottom: 1px solid var(--line); }
+.hist-date {
+  position: sticky; top: 0; margin: 0; padding: 8px 16px;
+  background: #fafbfd; font-size: 13px; display: flex; justify-content: space-between;
+}
+.hist-date span { color: var(--sub); font-weight: 400; font-size: 12px; }
+.hist-day ul { list-style: none; margin: 0; padding: 0; }
+.hist-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 16px; border: none; }
+.hist-badge {
+  flex: none; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+  background: #f1f2f6; color: var(--sub); margin-top: 1px;
+}
+.hist-badge.added { background: #ffe4f0; color: #c2185b; }
+.hist-badge.reopened { background: #e3efff; color: #1d5fc4; }
+.hist-badge.closed { background: #eceef2; color: #5b6170; }
+.hist-body { display: grid; gap: 1px; min-width: 0; font-size: 13px; }
+.hist-name { font: inherit; font-weight: 700; text-align: left; padding: 0; border: none; background: none; color: var(--ink); }
+button.hist-name { cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+button.hist-name:hover { text-decoration-color: var(--pink); }
+.hist-pref { color: var(--sub); font-size: 11px; }
+.hist-detail { color: var(--sub); font-size: 12px; overflow-wrap: anywhere; }
+.history button.hist-name { width: auto; padding: 0; display: inline; justify-self: start; }
+.history button.hist-name:hover { background: none; }

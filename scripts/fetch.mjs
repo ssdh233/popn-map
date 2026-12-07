@@ -16,7 +16,7 @@
 //   - 手で入力した項目（cabinets・price・note など）は上書きしない
 //   - 取得した都道府県で、あるソースから消えた店舗はそのソースの記録を外す。
 //     どのソースにも載らなくなった店舗は status を "unconfirmed" にする
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const SOURCES = {
@@ -280,11 +280,14 @@ data.sources ??= {};
 for (const id of Object.keys(data.sources)) if (!SOURCES[id]) delete data.sources[id];
 for (const s of data.shops) if (s.sources) s.sources = s.sources.filter((x) => SOURCES[x.id]);
 
+// 更新履歴用に、取得前の状態を覚えておく
+const before = new Map(data.shops.map((s) => [s.id, structuredClone(s)]));
+const warnings = [];
+
 for (const [id, meta] of Object.entries(SOURCES)) {
   const prev = data.sources[id] ?? {};
   data.sources[id] = {
     ...meta,
-    lastFetched: today,
     fetchedPrefectures: [...new Set([...(prev.fetchedPrefectures ?? []), ...prefs])].sort(
       (a, b) => PREFS.indexOf(a) - PREFS.indexOf(b)
     ),
@@ -320,9 +323,7 @@ function attachSource(shop, sourceId, rec) {
     ref: rec.ref,
     name: rec.name, // そのソースでの店名（照合に使う）
     url: rec.url,
-    fetchedAt: today,
     ...(rec.types?.length && { types: rec.types }),
-    ...(rec.updatedAt && { updatedAt: rec.updatedAt }),
   });
   shop.sources.sort((a, b) => SOURCE_ORDER.indexOf(a.id) - SOURCE_ORDER.indexOf(b.id));
 }
@@ -330,6 +331,14 @@ function attachSource(shop, sourceId, rec) {
 function mergeSource(sourceId, records, pref) {
   const stats = { added: 0, matched: 0, dropped: 0, unmatched: [] };
   const touched = new Set();
+
+  // 安全装置: 前回は載っていたのに0件になったら、取得の失敗（サイトの仕様変更など）とみなして何もしない
+  const hadBefore = data.shops.some((s) => s.prefecture === pref && s.sources?.some((x) => x.id === sourceId));
+  if (!records.length && hadBefore) {
+    console.warn(`   ⚠️ ${SOURCES[sourceId].shortName}: ${pref} が0件だったため、取得失敗とみなして変更しません`);
+    warnings.push(`${SOURCES[sourceId].shortName} ${pref}: 0件`);
+    return stats;
+  }
 
   for (const rec of records) {
     let shop = findShop(sourceId, rec, pref);
@@ -347,7 +356,8 @@ function mergeSource(sourceId, records, pref) {
         prefecture: pref,
         cabinetType: "不明",
         status: "active",
-        lastVerified: today,
+        firstSeen: today,
+        updatedAt: today,
         note: "",
       };
       data.shops.push(shop);
@@ -371,7 +381,6 @@ function mergeSource(sourceId, records, pref) {
       });
     }
     shop.status = "active";
-    shop.lastVerified = today;
     attachSource(shop, sourceId, rec);
     touched.add(shop);
   }
@@ -384,7 +393,6 @@ function mergeSource(sourceId, records, pref) {
     // 設置が確認できるソースがなくなった店舗（予定のソースだけ残った場合も含む）
     if (s.status === "active" && s.sources.every((x) => CONFIRM_ONLY.has(x.id))) {
       s.status = "unconfirmed";
-      s.note = [s.note, `${today} どのソースにも載らなくなった`].filter(Boolean).join(" / ");
     }
   }
   return stats;
@@ -424,6 +432,81 @@ for (const pref of prefs) {
 if (looseMatches.length) {
   console.log(`🔗 店名のゆるい一致で同じ店舗とみなした（${looseMatches.length}件）:\n   ${looseMatches.join("\n   ")}`);
 }
+// ==== 更新履歴 ====
+// 履歴に残す項目と、その表示名
+const TRACKED = {
+  name: "店名", address: "住所", hours: "営業時間", holiday: "定休日",
+  access: "アクセス", tel: "電話番号", paseli: "PASELI", cabinetType: "筐体",
+};
+const isActive = (s) => s?.status === "active";
+
+function diffShop(prev, next) {
+  if (!prev) return { type: "added" };
+  if (isActive(prev) && !isActive(next)) return { type: "closed" };
+  if (!isActive(prev) && isActive(next)) return { type: "reopened" };
+  const fields = {};
+  for (const key of Object.keys(TRACKED)) {
+    if ((prev[key] ?? null) !== (next[key] ?? null)) fields[key] = { from: prev[key] ?? null, to: next[key] ?? null };
+  }
+  // 座標は約100m以上動いたときだけ
+  if (prev.lat != null && next.lat != null && Math.hypot(prev.lat - next.lat, prev.lng - next.lng) > 0.001) {
+    fields.location = { from: [prev.lat, prev.lng], to: [next.lat, next.lng] };
+  }
+  const ids = (s) => (s.sources ?? []).map((x) => x.id);
+  const sourcesAdded = ids(next).filter((id) => !ids(prev).includes(id));
+  const sourcesRemoved = ids(prev).filter((id) => !ids(next).includes(id));
+  if (!Object.keys(fields).length && !sourcesAdded.length && !sourcesRemoved.length) return null;
+  return {
+    type: "changed",
+    ...(Object.keys(fields).length && { fields }),
+    ...(sourcesAdded.length && { sourcesAdded }),
+    ...(sourcesRemoved.length && { sourcesRemoved }),
+  };
+}
+
+const changes = [];
+for (const shop of data.shops) {
+  const d = diffShop(before.get(shop.id), shop);
+  if (!d) continue;
+  shop.updatedAt = today;
+  changes.push({ ...d, id: shop.id, name: shop.name, prefecture: shop.prefecture });
+}
+
+// 安全装置: 掲載中の店舗が2割以上減ったら、何かがおかしいので保存しない
+const activeBefore = [...before.values()].filter(isActive).length;
+const activeAfter = data.shops.filter(isActive).length;
+if (activeBefore >= 50 && activeAfter < activeBefore * 0.8) {
+  console.error(`❌ 掲載中の店舗が ${activeBefore} → ${activeAfter} 件に減ったため、保存を中止しました`);
+  process.exit(1);
+}
+
+if (looseMatches.length) {
+  console.log(`🔗 店名のゆるい一致で同じ店舗とみなした（${looseMatches.length}件）:\n   ${looseMatches.join("\n   ")}`);
+}
+
 writeFileSync(SRC, JSON.stringify(data, null, 2) + "\n");
+
+const HISTORY = new URL("../data/history.json", import.meta.url);
+if (changes.length) {
+  const history = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY, "utf8")) : { entries: [] };
+  const entry = history.entries.find((e) => e.date === today); // 同じ日に複数回実行したらまとめる
+  if (entry) {
+    for (const ch of changes) {
+      entry.changes = entry.changes.filter((x) => !(x.id === ch.id && x.type === "changed" && ch.type === "changed"));
+      entry.changes.push(ch);
+    }
+  } else {
+    history.entries.unshift({ date: today, changes });
+  }
+  writeFileSync(HISTORY, JSON.stringify(history, null, 2) + "\n");
+}
+
 const multi = data.shops.filter((s) => (s.sources?.length ?? 0) > 1).length;
-console.log(`✅ data/shops.json を更新しました（全${data.shops.length}件 / 複数ソースに掲載 ${multi}件）`);
+const count = (t) => changes.filter((x) => x.type === t).length;
+console.log(`✅ 全${data.shops.length}件（掲載中 ${activeAfter} / 複数ソース ${multi}）`);
+console.log(
+  changes.length
+    ? `📝 更新履歴: 追加 ${count("added")} / 掲載終了 ${count("closed")} / 再掲載 ${count("reopened")} / 変更 ${count("changed")}`
+    : "📝 変化なし"
+);
+if (warnings.length) console.warn(`⚠️ 要確認: ${warnings.join("、")}`);

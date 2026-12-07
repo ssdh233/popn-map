@@ -74,7 +74,7 @@
       ${s.hours || s.holiday ? `<p class="shop-note">🕒 ${esc(s.hours || "―")}${s.holiday ? `（定休: ${esc(s.holiday)}）` : ""}</p>` : ""}
       ${s.access ? `<p class="shop-note">🚃 ${esc(s.access)}</p>` : ""}
       ${s.note ? `<p class="shop-note">${esc(s.note)}</p>` : ""}
-      <p class="shop-meta">最終確認: ${esc(s.lastVerified)}</p>
+      ${s.updatedAt ? `<p class="shop-meta">最終更新: ${esc(s.updatedAt)}</p>` : ""}
       ${sourcesHtml(s)}
       <div class="shop-actions">
         <a class="btn-primary" href="${gmapsSearch(s)}" target="_blank" rel="noopener">Google マップ</a>
@@ -124,7 +124,7 @@
     const sorted = here
       ? visible.map((s) => ({ s, d: distanceKm(here, s) })).sort((a, b) => a.d - b.d)
       : visible.map((s) => ({ s, d: null })).sort((a, b) => a.s.prefecture.localeCompare(b.s.prefecture, "ja") || a.s.name.localeCompare(b.s.name, "ja"));
-    $("list-heading").textContent = here ? "近い順" : "店舗一覧";
+    $("tab-list").textContent = here ? "近い順" : "店舗一覧";
     const list = $("list");
     list.innerHTML = sorted.length
       ? sorted.map(({ s, d }) => `
@@ -142,12 +142,70 @@
     cluster.zoomToShowLayer(s.marker, () => s.marker.openPopup());
   }
 
+  // ---- 更新履歴 ----
+  const CHANGE_LABEL = { added: "追加", closed: "掲載終了", reopened: "再掲載", changed: "変更" };
+  const FIELD_LABEL = {
+    name: "店名", address: "住所", hours: "営業時間", holiday: "定休日",
+    access: "アクセス", tel: "電話番号", paseli: "PASELI", cabinetType: "筐体",
+  };
+  const fmtValue = (v) => (v === true ? "○" : v === false ? "×" : v == null || v === "" ? "なし" : v);
+  const fmtDate = (d) => {
+    const [y, m, day] = d.split("-").map(Number);
+    return `${y}年${m}月${day}日`;
+  };
+
+  function changeDetails(ch) {
+    const lines = [];
+    for (const [key, { from, to }] of Object.entries(ch.fields ?? {})) {
+      lines.push(key === "location" ? "地図上の位置を修正" : `${FIELD_LABEL[key] ?? key}: ${fmtValue(from)} → ${fmtValue(to)}`);
+    }
+    if (ch.sourcesAdded?.length) lines.push(`出典を追加: ${ch.sourcesAdded.join("、")}`);
+    if (ch.sourcesRemoved?.length) lines.push(`出典から消えた: ${ch.sourcesRemoved.join("、")}`);
+    return lines.map((l) => `<span class="hist-detail">${esc(l)}</span>`).join("");
+  }
+
+  function renderHistory(history) {
+    const box = $("history");
+    if (!history.entries?.length) {
+      box.innerHTML = `<p class="empty">まだ更新履歴はありません。<br>自動取得で店舗の追加・掲載終了・変更があると、ここに記録されます。</p>`;
+      return;
+    }
+    const order = { added: 0, reopened: 1, closed: 2, changed: 3 };
+    box.innerHTML = history.entries.map((entry) => `
+      <section class="hist-day">
+        <h3 class="hist-date">${esc(fmtDate(entry.date))}<span>${entry.changes.length}件</span></h3>
+        <ul>${[...entry.changes].sort((a, b) => order[a.type] - order[b.type] || a.prefecture.localeCompare(b.prefecture, "ja"))
+          .map((ch) => {
+            const onMap = ch.type !== "closed" && shops.some((s) => s.id === ch.id);
+            const name = onMap
+              ? `<button class="hist-name" data-id="${esc(ch.id)}">${esc(ch.name)}</button>`
+              : `<span class="hist-name">${esc(ch.name)}</span>`;
+            return `
+              <li class="hist-item">
+                <span class="hist-badge ${esc(ch.type)}">${CHANGE_LABEL[ch.type] ?? ch.type}</span>
+                <div class="hist-body">${name}<span class="hist-pref">${esc(ch.prefecture)}</span>${changeDetails(ch)}</div>
+              </li>`;
+          }).join("")}</ul>
+      </section>`).join("");
+  }
+
   // ---- パネル ----
   function setPanel(open) {
     $("panel").hidden = !open;
     $("toggle-list").setAttribute("aria-expanded", String(open));
     document.body.classList.toggle("panel-open", open);
   }
+
+  function setTab(tab) {
+    document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === tab)));
+    $("list").hidden = tab !== "list";
+    $("history").hidden = tab !== "history";
+  }
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => setTab(t.dataset.tab)));
+  $("history").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-id]");
+    if (btn) focusShop(btn.dataset.id);
+  });
 
   // ---- イベント ----
   $("search").addEventListener("input", (e) => {
@@ -199,6 +257,10 @@
         $("updated").textContent = "データ更新: " + new Date(data.updatedAt).toLocaleDateString("ja-JP");
       }
       render();
+      return fetch("history.json", { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : { entries: [] }))
+        .catch(() => ({ entries: [] }))
+        .then(renderHistory);
     })
     .catch(() => {
       $("count").textContent = "データを読み込めませんでした";

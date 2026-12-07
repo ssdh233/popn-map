@@ -174,6 +174,8 @@
     }
     if (ch.sourcesAdded?.length) lines.push(`出典を追加: ${ch.sourcesAdded.join("、")}`);
     if (ch.sourcesRemoved?.length) lines.push(`出典から消えた: ${ch.sourcesRemoved.join("、")}`);
+    if (ch.campaignsAdded?.length) lines.push(`キャンペーン実施店舗に追加: ${ch.campaignsAdded.join("、")}`);
+    if (ch.campaignsRemoved?.length) lines.push(`キャンペーン実施店舗から外れた: ${ch.campaignsRemoved.join("、")}`);
     return lines.map((l) => `<span class="hist-detail">${esc(l)}</span>`).join("");
   }
 

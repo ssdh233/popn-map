@@ -126,6 +126,7 @@ writeFileSync(
 const HISTORY = new URL("data/history.json", root);
 const history = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY, "utf8")) : { entries: [] };
 const sourceLabel = (id) => data.sources?.[id]?.shortName ?? id;
+const campaignLabel = (id) => data.campaigns?.[id]?.label ?? id;
 writeFileSync(
   new URL("history.json", DIST),
   JSON.stringify({
@@ -135,6 +136,8 @@ writeFileSync(
         ...ch,
         ...(ch.sourcesAdded && { sourcesAdded: ch.sourcesAdded.map(sourceLabel) }),
         ...(ch.sourcesRemoved && { sourcesRemoved: ch.sourcesRemoved.map(sourceLabel) }),
+        ...(ch.campaignsAdded && { campaignsAdded: ch.campaignsAdded.map(campaignLabel) }),
+        ...(ch.campaignsRemoved && { campaignsRemoved: ch.campaignsRemoved.map(campaignLabel) }),
       })),
     })),
   })

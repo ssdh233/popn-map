@@ -1,6 +1,8 @@
 // キャンペーン実施店舗のページを読み、店舗に campaigns タグを付ける
 //   npm run campaigns     … タグだけ更新する（更新履歴には記録しない）
-// 毎日の取得（fetch.mjs）からも呼ばれる。キャンペーンは出典（sources）には加えない。
+// 毎日の取得（fetch.mjs）からも呼ばれ、そのときはタグの増減が更新履歴に記録される。
+// キャンペーンは出典（sources）には加えない。
+// end を過ぎたら、そのキャンペーンのタグは更新しない（データには残す）。サイトでも表示しない。
 //
 // 実施店舗のページには店名しかないので、店名で既存の店舗と照合する。
 // 一致しない店舗は追加せず、一覧として表示するだけ。
@@ -15,7 +17,9 @@ export const CAMPAIGNS = {
     url: "https://p.eagate.573.jp/game/popn/popn29/campaign/original_goods2026/index.html",
     facilityUrl: "https://p.eagate.573.jp/game/popn/popn29/campaign/original_goods2026/facility/index.html",
     start: "2026-12-10", // PCP 獲得開始
-    end: "2027-02-01", // グッズ交換の締め切り（この日を過ぎたらサイトでタグを出さない）
+    // この日まで毎日タグを更新し、サイトに表示する（PCP 獲得期間の最終日 2027/1/25）。
+    // 翌日からはタグを更新せず、サイトでも非表示にする。タグのデータは消さない。
+    end: "2027-01-25",
   },
 };
 
@@ -50,9 +54,14 @@ function matchShop(shops, name) {
 // data（shops.json の中身）を書き換える。戻り値はキャンペーンごとの結果
 export async function applyCampaigns(data) {
   const results = [];
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
   data.campaigns = {};
   for (const [id, meta] of Object.entries(CAMPAIGNS)) {
     data.campaigns[id] = meta;
+    if (meta.end && today > meta.end) {
+      console.log(`🎁 キャンペーン ${meta.label}: ${meta.end} で終了したため、タグは更新しません（データは残します）`);
+      continue;
+    }
     let byPref;
     try {
       byPref = await fetchFacilities(meta.facilityUrl);

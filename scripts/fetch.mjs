@@ -371,7 +371,7 @@ for (const pref of prefs) {
 if (looseMatches.length) {
   console.log(`🔗 店名のゆるい一致で同じ店舗とみなした（${looseMatches.length}件）:\n   ${looseMatches.join("\n   ")}`);
 }
-// ==== キャンペーン（タグだけ。出典にも更新履歴にも入れない）====
+// ==== キャンペーン（タグだけ。出典には入れないが、タグの増減は更新履歴に残す）====
 printCampaignResults(await applyCampaigns(data));
 
 // ==== 更新履歴 ====
@@ -397,12 +397,21 @@ function diffShop(prev, next) {
   const ids = (s) => (s.sources ?? []).map((x) => x.id);
   const sourcesAdded = ids(next).filter((id) => !ids(prev).includes(id));
   const sourcesRemoved = ids(prev).filter((id) => !ids(next).includes(id));
-  if (!Object.keys(fields).length && !sourcesAdded.length && !sourcesRemoved.length) return null;
+  // キャンペーンのタグの増減
+  const cps = (s) => s.campaigns ?? [];
+  const campaignsAdded = cps(next).filter((id) => !cps(prev).includes(id));
+  const campaignsRemoved = cps(prev).filter((id) => !cps(next).includes(id));
+  if (
+    !Object.keys(fields).length && !sourcesAdded.length && !sourcesRemoved.length &&
+    !campaignsAdded.length && !campaignsRemoved.length
+  ) return null;
   return {
     type: "changed",
     ...(Object.keys(fields).length && { fields }),
     ...(sourcesAdded.length && { sourcesAdded }),
     ...(sourcesRemoved.length && { sourcesRemoved }),
+    ...(campaignsAdded.length && { campaignsAdded }),
+    ...(campaignsRemoved.length && { campaignsRemoved }),
   };
 }
 

@@ -1,6 +1,23 @@
 {
   "entries": [
     {
+      "date": "2026-12-08",
+      "changes": [
+        {
+          "type": "changed",
+          "fields": {
+            "holiday": {
+              "from": "火曜日/水曜日",
+              "to": "無し"
+            }
+          },
+          "id": "eag-60fb19cae8",
+          "name": "えの木高松店",
+          "prefecture": "香川県"
+        }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "changes": [
         {

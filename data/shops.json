@@ -15177,11 +15177,11 @@
       "cabinetType": "ピカピカポップ君モデル",
       "status": "active",
       "firstSeen": "2026-12-06",
-      "updatedAt": "2026-12-06",
+      "updatedAt": "2026-12-08",
       "note": "",
       "paseli": true,
       "hours": "平日14:00～24:00 土日祝10:00～24:00",
-      "holiday": "火曜日/水曜日",
+      "holiday": "無し",
       "sources": [
         {
           "id": "eagate-pmpm",

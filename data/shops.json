@@ -7614,7 +7614,7 @@
       "cabinetType": "ピカピカポップ君モデル",
       "status": "active",
       "firstSeen": "2026-12-06",
-      "updatedAt": "2026-12-06",
+      "updatedAt": "2026-12-10",
       "note": "",
       "paseli": true,
       "tel": "03-6205-6290",
@@ -7628,9 +7628,6 @@
             "ピカピカポップ君モデル"
           ]
         }
-      ],
-      "campaigns": [
-        "original-goods-2026"
       ]
     },
     {
@@ -10356,7 +10353,7 @@
       "cabinetType": "ピカピカポップ君モデル",
       "status": "active",
       "firstSeen": "2026-12-06",
-      "updatedAt": "2026-12-09",
+      "updatedAt": "2026-12-10",
       "note": "",
       "paseli": true,
       "access": "関が原バイパス沿い",
@@ -10364,6 +10361,15 @@
       "holiday": "無し",
       "tel": "050-3575-0530",
       "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "5d9b2dbb066aa7075b9370cdaf146a04",
+          "name": "アミューズメントスペースコミ丸アリババ大垣店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=5d9b2dbb066aa7075b9370cdaf146a04",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        },
         {
           "id": "sheet-pikapo",
           "ref": "アミュズメントスペスコミ丸アリババ大垣",

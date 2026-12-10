@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "type": "changed",
+          "campaignsRemoved": [
+            "original-goods-2026"
+          ],
+          "id": "eag-c9408fc064",
+          "name": "タイトーステーション新宿歌舞伎町店",
+          "prefecture": "東京都"
+        },
+        {
+          "type": "changed",
+          "sourcesAdded": [
+            "eagate-pmpm"
+          ],
+          "id": "eag-5d9b2dbb06",
+          "name": "アミューズメントスペースコミ丸アリババ大垣店",
+          "prefecture": "岐阜県"
+        }
+      ]
+    },
+    {
       "date": "2026-12-09",
       "changes": [
         {

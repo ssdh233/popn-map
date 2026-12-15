@@ -16745,6 +16745,32 @@
           ]
         }
       ]
+    },
+    {
+      "id": "eag-0171a44e04",
+      "name": "アミューズメントスペースコミ丸鈴鹿中央通店",
+      "address": "三重県鈴鹿市神戸4-6-26",
+      "lat": 34.87652589,
+      "lng": 136.5808502,
+      "prefecture": "三重県",
+      "cabinetType": "ピカピカポップ君モデル",
+      "status": "active",
+      "firstSeen": "2026-12-16",
+      "updatedAt": "2026-12-16",
+      "note": "",
+      "paseli": true,
+      "tel": "050-3575-0530",
+      "sources": [
+        {
+          "id": "eagate-pmpm",
+          "ref": "0171a44e0478719167039591843e0ebf",
+          "name": "アミューズメントスペースコミ丸鈴鹿中央通店",
+          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=0171a44e0478719167039591843e0ebf",
+          "types": [
+            "ピカピカポップ君モデル"
+          ]
+        }
+      ]
     }
   ],
   "sources": {

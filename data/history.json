@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "date": "2026-12-17",
+      "changes": [
+        {
+          "type": "closed",
+          "id": "eag-c9408fc064",
+          "name": "タイトーステーション新宿歌舞伎町店",
+          "prefecture": "東京都"
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "changes": [
         {

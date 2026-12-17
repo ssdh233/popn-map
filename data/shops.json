@@ -7612,23 +7612,13 @@
       "lng": 139.7008896,
       "prefecture": "東京都",
       "cabinetType": "ピカピカポップ君モデル",
-      "status": "active",
+      "status": "unconfirmed",
       "firstSeen": "2026-12-06",
-      "updatedAt": "2026-12-10",
+      "updatedAt": "2026-12-17",
       "note": "",
       "paseli": true,
       "tel": "03-6205-6290",
-      "sources": [
-        {
-          "id": "eagate-pmpm",
-          "ref": "c9408fc064a9b4079deb9f99652eb7c2",
-          "name": "タイトーステーション新宿歌舞伎町店",
-          "url": "https://p.eagate.573.jp/game/facility/search/p/detail.html?gkey=PMPM&fdesc=c9408fc064a9b4079deb9f99652eb7c2",
-          "types": [
-            "ピカピカポップ君モデル"
-          ]
-        }
-      ]
+      "sources": []
     },
     {
       "id": "eag-d715b438ae",
